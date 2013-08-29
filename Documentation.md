@@ -46,4 +46,4 @@ Of course one could further and perform a lot more DOM manipulations.
 
 The idea behind AngleSharp is to provide state-of-the-art parsers (for CSS, HTML and XML), which generate the same DOM as a browser would do. The same DOM means that the same API is used as known from JavaScript / from current browsers. This API is standardized and well-known among web developers.
 
-to be continued
+_to be continued_
