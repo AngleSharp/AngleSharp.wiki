@@ -22,7 +22,7 @@ You can also use the graphical Library Package Manager ("Manage NuGet Packages f
 
 In the most simple case you have already a document source and want it to be parsed. This could look like the following:
 
-`    using System;
+    using System;
     using AngleSharp;
     
     class MyClass {
@@ -38,7 +38,7 @@ In the most simple case you have already a document source and want it to be par
             Console.WriteLine("Serializing the document again:");
             Console.WriteLine(document.ToHtml());
         }
-    }`
+    }
 
 Of course one could further and perform a lot more DOM manipulations.
 
