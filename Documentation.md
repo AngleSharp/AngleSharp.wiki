@@ -29,12 +29,16 @@ In the most simple case you have already a document source and want it to be par
         static void Main() {
             var document = DocumentBuilder.Html("&lt;h1&gt;Some example source&lt;/h1&gt;&lt;p&gt;This is a paragraph element");
             //Do something with document like the following
+
             Console.WriteLine("Serializing the (original) document:");
             Console.WriteLine(document.ToHtml());
-            Console.WriteLine("Inserting another element in the body ...");
+
             var p = document.CreateElement("p");
-            p.AppendText("This is another paragraph.");
+            p.TextContent = "This is another paragraph.";
+
+            Console.WriteLine("Inserting another element in the body ...");
             document.Body.AppendChild(p);
+
             Console.WriteLine("Serializing the document again:");
             Console.WriteLine(document.ToHtml());
         }
