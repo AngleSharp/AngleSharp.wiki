@@ -40,7 +40,11 @@ In the most simple case you have already a document source and want it to be par
         }
     }
 
-Of course one could further and perform a lot more DOM manipulations.
+Of course one could go further and perform a lot more DOM manipulations.
+
+So what is the `DocumentBuilder`? This is a class that enables us to trigger all the required steps to create a document, parse some source and generate the DOM. HTML is quite relaxed about possible errors. There is nothing like exceptions, just some error messages (that could be received) that could be treated like warnings.
+
+This is different from XML. Here we can actually enter undefined states, which will throw exceptions. AngleSharp will not handle these exceptions for you (in fact AngleSharp will throw these exceptions). So it's your job to do some error handling when dealing with XML. 
 
 ## The DOM
 
