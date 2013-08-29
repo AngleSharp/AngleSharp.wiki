@@ -22,23 +22,23 @@ You can also use the graphical Library Package Manager ("Manage NuGet Packages f
 
 In the most simple case you have already a document source and want it to be parsed. This could look like the following:
 
-`using System;
-using AngleSharp;
-
-class MyClass {
-    static void Main() {
-        var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
-        //Do something with document like the following
-        Console.WriteLine("Serializing the (original) document:");
-        Console.WriteLine(document.ToHtml());
-        Console.WriteLine("Inserting another element in the body ...");
-        var p = document.CreateElement("p");
-        p.AppendText("This is another paragraph.");
-        document.Body.AppendChild(p);
-        Console.WriteLine("Serializing the document again:");
-        Console.WriteLine(document.ToHtml());
-    }
-}`
+`    using System;
+    using AngleSharp;
+    
+    class MyClass {
+        static void Main() {
+            var document = DocumentBuilder.Html("&lt;h1&gt;Some example source&lt;/h1&gt;&lt;p&gt;This is a paragraph element");
+            //Do something with document like the following
+            Console.WriteLine("Serializing the (original) document:");
+            Console.WriteLine(document.ToHtml());
+            Console.WriteLine("Inserting another element in the body ...");
+            var p = document.CreateElement("p");
+            p.AppendText("This is another paragraph.");
+            document.Body.AppendChild(p);
+            Console.WriteLine("Serializing the document again:");
+            Console.WriteLine(document.ToHtml());
+        }
+    }`
 
 Of course one could further and perform a lot more DOM manipulations.
 
