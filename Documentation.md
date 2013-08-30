@@ -14,7 +14,7 @@ Once another flavor is rolled out (presumably for the .NET 4.0, not lower), this
 
 The simplest way of integrating AngleSharp to your project is by using NuGet. You can install AngleSharp by opening the Package Manager console (PM) and typing in the following statement:
 
-`Install-Package AngleSharp`
+    Install-Package AngleSharp
 
 You can also use the graphical Library Package Manager ("Manage NuGet Packages for Solution"). Searching for "AngleSharp" in the official NuGet online feed will find this library.
 
@@ -53,5 +53,27 @@ This is different from XML. Here we can actually enter undefined states, which w
 ## The DOM
 
 The idea behind AngleSharp is to provide state-of-the-art parsers (for CSS, HTML and XML), which generate the same DOM as a browser would do. The same DOM means that the same API is used as known from JavaScript / from current browsers. This API is standardized and well-known among web developers.
+
+The whole DOM has been transported to a logical class structure. A part of this structure could be resolved as the following picture shows.
+
+![The DOM as class relations](http://www.codeproject.com/KB/library/609053/dom.png)
+
+There are some restrictions to the DOM:
+
+- One cannot just create elements - there are always factories somewhere
+- Inheritance of known elements is not possible
+- Modifications of the DOM have to follow the given paths
+
+This means that one cannot write code like
+
+    var paragraph = new HTMLParagraphElement();
+
+as this is also not possible in e.g. JavaScript. What one requires is an instance of the `HTMLDocument` class. If we assume that this instance is called `document` we can now write
+
+    var paragraph = document.CreateElement("p");
+
+which creates the paragraph (&lt;p&gt;) element and assigns the given document as the owner of the node. As in the JavaScript / DOM world, we did not append the paragraph anywhere in the document.
+
+On the other side those restrictions result in all constructors being marked as `internal`. This prevents inheritance (even though the class might be not `sealed`) and requires users to follow the given paths.
 
 _to be continued_
