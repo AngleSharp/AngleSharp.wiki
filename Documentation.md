@@ -27,7 +27,7 @@ In the most simple case you have already a document source and want it to be par
     
     class MyClass {
         static void Main() {
-            var document = DocumentBuilder.Html("&lt;h1&gt;Some example source&lt;/h1&gt;&lt;p&gt;This is a paragraph element");
+            var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
             //Do something with document like the following
 
             Console.WriteLine("Serializing the (original) document:");
