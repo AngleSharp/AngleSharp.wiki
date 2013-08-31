@@ -4,6 +4,10 @@ The following link gets you started with some **documentation**.
 
 * [Documentation](https://github.com/FlorianRappl/AngleSharp/wiki/Documentation)
 
+Most things can be learned by having a look at the list of **examples**.
+
+* [Examples](https://github.com/FlorianRappl/AngleSharp/wiki/Examples)
+
 Additionally a little bit of background information and some example can be found on **CodeProject**.
 
 * [CodeProject article](http://www.codeproject.com/Articles/609053/AngleSharp)
