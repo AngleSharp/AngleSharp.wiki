@@ -30,3 +30,40 @@ AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` fo
         foreach (var item in blueListItemsLinq)
             Console.WriteLine(item.ToText());
     }
+
+Since the `All` property of an `HTMLDocument` returns all `Element` nodes that are contained in a document, we can use it very efficiently with LINQ. On the other hand the `QuerySelectorAll` also returns (same as `All`) an `HTMLCollection` object. Hence this can be filtered with LINQ as well! Additionally this list is already filtered.
+
+It is also possible to get the same as `All` with a selector - the special asterisk `*` selector:
+
+        //Same as document.All
+        var blueListItemsLinq = document.QuerySelectorAll("*").Where(m => m.TagName == "li" && m.ClassList.Contains("blue"));
+
+Is this exactly the same? Actually no - `All` returns a so called _live_ DOM list, i.e. if we save the object somewhere we will always have access to the latest DOM changes.
+
+### Getting single elements
+
+Additionally we have the `QuerySelector` method. This one is quite close to LINQ statements that use `FirstOrDefault()` for generating results. The tree traversal might be a little bit more efficient using the `QuerySelector` method.
+
+Let's see some sample code:
+
+    static void SingleElements()
+    {
+        var document = DocumentBuilder.Html("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>");
+        var emphasize = document.QuerySelector("em");
+
+        Console.WriteLine("Difference between several ways of getting text:");
+        Console.WriteLine();
+        Console.WriteLine("Only from C# / AngleSharp:");
+        Console.WriteLine();
+        Console.WriteLine(emphasize.ToHtml());   //<em> bold <u>and</u> italic </em>
+        Console.WriteLine(emphasize.ToText());   //boldanditalic
+
+        Console.WriteLine();
+        Console.WriteLine("From the DOM:");
+        Console.WriteLine();
+        Console.WriteLine(emphasize.InnerHTML);  // bold <u>and</u> italic
+        Console.WriteLine(emphasize.OuterHTML);  //<em> bold <u>and</u> italic </em>
+        Console.WriteLine(emphasize.TextContent);// bold and italic 
+    }
+
+The output commands try to demonstrate the differences between several ways of getting back strings from nodes. In fact the DOM property `OuterHTML` uses the `ToHtml()` version to generate the HTML code. The other variants are all different. While `ToText()` is just a helper to strip text (and omit unwanted text contents like in `<script>` tags), the other two variants behave like the official W3C specified properties, leaving everything as it is.
