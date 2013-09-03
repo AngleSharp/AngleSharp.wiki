@@ -76,4 +76,24 @@ which creates the paragraph (&lt;p&gt;) element and assigns the given document a
 
 On the other side those restrictions result in all constructors being marked as `internal`. This prevents inheritance (even though the class might be not `sealed`) and requires users to follow the given paths.
 
+## Beyond the DOM
+
+AngleSharp provides several properties and methods that are not accessible via the standardized DOM properties and methods. To distinguish between standardized and extended a simple attribute class called `DOMAttribute` has been added. The attribute is applied in those cases, where the decorated class / event / method or property is also specified in the official W3C standard. Additionally the official name is set, since AngleSharp follows the PascalCase convention, while the DOM follows the camcelCase convention.
+
+AngleSharp also provides objects that are not listed at all in the official W3C specification. Sometimes those classes are specializations of W3C defined objects (e.g. `MathElement` is derived from `Element`, however, while `Element` is also specified in the official specification, `MathElement` is not), or just part of the AngleSharp eco-system.
+
+An example would be the already used class `DocumentBuilder`. It has some static methods, which can be used to construct CSS, HTML or XML documents from scratch. Additionally the class `Configuration` can be used to configure the behavior of AngleSharp (globally).
+
+Finally AngleSharp also brings some very helpful extension methods. Using the namespace `AngleSharp` one can access methods like `Html`, `Css`, `Attr` or `Text`. These methods operate on a given `IEnumerable<Element>` like an existing `HTMLCollection`. The purpose is quite simple: To easily modify the given DOM.
+
+    //Generate HTML DOM for the following source code
+    var document = DocumentBuilder.Html("<ul><li>First element<li>Second element<li>third<li class=bla>Last");
+    //Get all li elements and set the test attribute to the value test
+    var elements = document.QuerySelectorAll("li").Attr("test", "test");
+    //elements still contains all li elements
+
+It should be noted that applying `Text` or `Html` will have consequences for the DOM. For example if we apply it to a list of several elements, where some elements of the list contain other elements of the same list, the resulting list will still contain all those elements, however, the document will not.
+
+The reason for this behavior is quite simple: Applying e.g. `Html` will remove all children of a node and append new children, which have been obtained by parsing the given source. Similarly `Text` will remove all children and append a `TextNode` with the given textual content.
+
 _to be continued_
