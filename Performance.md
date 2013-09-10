@@ -4,6 +4,8 @@ The library is not small (its not huge either, but definitely not small), which 
 
 AngleSharp has been written with performance in mind. Even though there are still optimizations possible (since everything had to be working first), the performance is promising. Parsers in established web browsers (usually written in C/C++) will still have a faster execution time, but for a completely managed process the whole parsing / DOM creation procedure is very fast.
 
+In the following AngleSharp will be compared to other popular libraries, which are either very popular (like the HtmlAgilityPack) or ambitious (like CsQuery).
+
 ## Comparison with the HtmlAgilityPack
 
 The HtmlAgilityPack (HAP) is a good comparison target, since it is most used and established since a long time. Obviously AngleSharp is a great replacement for HAP due to the following reasons:
@@ -49,7 +51,7 @@ This program then calls the `Test` method with the source code of several webpag
 
 The following image shows the outcome of running this test.
 
-![Comparison AngleSharp HtmlAgilityPack](http://www.florian-rappl.de/img/0/comparison_as_hap.png)
+![Comparison AngleSharp HtmlAgilityPack](http://www.florian-rappl.de/img/0/comparison_as_hap_csq.png)
 
 Note that we took the lowest wall-time in 20 trials. The outcome details change slightly if we take the average - since AngleSharp has more code-paths and therefore requires a greater mix in warm-up runs than the HAP, however, the overall outcome is still the same with AngleSharp being faster.
 
