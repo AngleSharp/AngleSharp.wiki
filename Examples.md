@@ -2,6 +2,30 @@
 
 This is a (growing) list of examples for every-day usage of AngleSharp.
 
+### Simple document manipulation
+
+AngleSharp constructs a DOM according to the official HTML5 specification. This also means that the resulting model is fully interactive and could be used for simple manipulation. The following example creates a document and changes the tree structure by inserting another paragraph element with some text.
+
+    static void FirstExample() 
+    {
+        var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
+        //Do something with document like the following
+
+        Console.WriteLine("Serializing the (original) document:");
+        Console.WriteLine(document.DocumentElement.OuterHtml);
+
+        var p = document.CreateElement("p");
+        p.TextContent = "This is another paragraph.";
+
+        Console.WriteLine("Inserting another element in the body ...");
+        document.Body.AppendChild(p);
+
+        Console.WriteLine("Serializing the document again:");
+        Console.WriteLine(document.DocumentElement.OuterHtml);
+    }
+
+Here we use the `DocumentBuilder` to invoke the `HtmlParser` with the given source code. The parser will create a new `IDocument` instance, populate it by parsing the source and return the document. We can then query the document (or just iterate through the document nodes). In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
+
 ### Getting certain elements
 
 AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` for the `NodeList` class. This allows us to use LINQ in combination with some already given DOM capabilities like the `QuerySelectorAll` method.
@@ -61,8 +85,8 @@ Let's see some sample code:
         Console.WriteLine();
         Console.WriteLine("From the DOM:");
         Console.WriteLine();
-        Console.WriteLine(emphasize.InnerHTML);  // bold <u>and</u> italic
-        Console.WriteLine(emphasize.OuterHTML);  //<em> bold <u>and</u> italic </em>
+        Console.WriteLine(emphasize.InnerHtml);  // bold <u>and</u> italic
+        Console.WriteLine(emphasize.OuterHtml);  //<em> bold <u>and</u> italic </em>
         Console.WriteLine(emphasize.TextContent);// bold and italic 
     }
 
