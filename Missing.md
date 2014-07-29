@@ -2,7 +2,19 @@
 
 Current status: Last release (**v0.6**).
 
-This document is supposed to give an overview over the missing functionality of AngleSharp. Every feature listed here will eventually be part of the final AngleSharp v1.0 release. In particular the following methods / classes have not been implemented yet.
+This document is supposed to give an overview over the missing functionality of AngleSharp. Every feature listed here will eventually be part of the final AngleSharp v1.0 release. In particular the following methods / classes have not been implemented yet. 
+
+We will only list methods / functionality that is accessed from the outside, not implementation-specific methods. Such functions are listed as part of the TODO Wiki page.
+
+### Node ###
+
+The `Node` class is the base for every `Node`. It directly implements interfaces such as `INode` and therefore implicitely `IEventTarget`.
+
+* `void AddEventListener(String type, EventListener callback = null, Boolean capture = false)`
+* `void RemoveEventListener(String type, EventListener callback = null, Boolean capture = false)`
+* `Boolean Dispatch(IEvent ev)`
+
+The DOM event model is still missing and therefore these methods are not usable at the moment. They will be implemented, however, and should be available in one of the next releases of AngleSharp.
 
 ### Document ###
 
