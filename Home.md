@@ -3,11 +3,18 @@
 The following link gets you started with some **documentation**.
 
 * [Documentation](https://github.com/FlorianRappl/AngleSharp/wiki/Documentation)
+* [API](https://github.com/FlorianRappl/AngleSharp/wiki/Api)
+* [Interfaces](https://github.com/FlorianRappl/AngleSharp/wiki/Interfaces)
 
 Most things can be learned by having a look at the list of **examples**.
 
 * [Examples](https://github.com/FlorianRappl/AngleSharp/wiki/Examples)
 * [Performance](https://github.com/FlorianRappl/AngleSharp/wiki/Performance)
+
+Want to start developing AngleSharp? Great, here is a list of useful pages:
+
+* [Missing](https://github.com/FlorianRappl/AngleSharp/wiki/Missing)
+* [Todo](https://github.com/FlorianRappl/AngleSharp/wiki/TODO)
 
 Additionally a little bit of background information and some example can be found on **CodeProject**.
 
@@ -27,5 +34,9 @@ If you still need some arguments for using AngleSharp (over similar libraries) t
 * AngleSharp handles malformed HTML exactly as every modern browser
 * AngleSharp contains brand new elements like support for the &lt;template&gt; tag
 * AngleSharp performs at least as good as other libraries, mostly better
+* AngleSharp provides very useful extension methods for DOM manipulation
+* AngleSharp gives you a decoupled API that is easy to use
+* AngleSharp is free of dependencies to other libraries
+* AngleSharp can be used in cross-platform solutions
 
-There are tons of other arguments. On the other side AngleSharp tries to be completely decoupled (or free of dependencies) from other libraries, which results in some required configuration (e.g. for allowing AngleSharp to download related resources like style sheets).
+There are tons of other arguments. With the provided configuration abilities, and the given extensibility, AngleSharp can be used in various scenarios.
