@@ -1,0 +1,99 @@
+## Upcoming features
+
+The GitHub project management features are definitely nice, but they do not provide enough space for discussion and an in-depth presentation of the upcoming features. This list is not ordered in any way (importance, time-to-release, ...) and should only be regarded as a collection of ideas and reminders.
+
+### Mutation records
+
+There are interfaces like `IMutationObserver`, `IMutationObserverInit` and `IMutationRecord` that need to be implemented. A skeleton implementation of these interfaces is already available in the *Foundation/Mutations* directory.
+
+These interfaces can act like generic notification listeners, that fire when something in the DOM changes. They would be also used internally by nodes, which may need to know when their content changes. As an example: The `HTMLStyleElement` needs to know when its content changes, since the new content has to be parsed and evaluated.
+
+More information can be found at:
+* [HTML5 Rocks Introduction](http://updates.html5rocks.com/2012/02/Detect-DOM-changes-with-Mutation-Observers)
+* [MDN Mutation Observer](https://developer.mozilla.org/en/docs/Web/API/MutationObserver)
+* [W3C DOM 4](http://www.w3.org/TR/2014/WD-dom-20140710/#mutation-observers)
+* [WHATWG DOM Standard](http://dom.spec.whatwg.org/#mutation-observers)
+
+### Provide various Uri implementations
+
+An URI parser has been included within AngleSharp. This parser is nearly finished, but its too tightly bound to `Location`, which is currently the only implementation of `ILocation`. This may have been a good way at first, but right now it seems to be too constraint.
+
+What is required is a really slim `Uri` like type. The one from .NET should only be used for external interfaces. The `Location` object must be live, i.e., it must be possible to attach handlers (internally), that fire when the content changes. This is necessary, as, e.g., a `Document` needs to know if a part of the Uri changed. If, for instance, the hash part (in Uri usually called fragment) changes, a `HashChanged` event has to be fired (from the `Document`). Otherwise, if any other part changed, the `Document` has to be reloaded.
+
+More information can be found at:
+* [W3C Location IDL](http://www.w3.org/TR/html5/browsers.html#the-location-interface)
+* [WHATWG URL Standard](http://url.spec.whatwg.org/)
+* [RFC3986 Specification](https://datatracker.ietf.org/doc/rfc3986/)
+
+### PseudoElement integration
+
+CSS provides several extensions to the DOM described in the HTML standard. One of these extensions is the integration of so-called pseudo elements. These elements do not really exist in the DOM, however, they can be queried and they are also part of the visual tree.
+
+A pseudo element is not like a real element, and it only implements a special interface IDL, which will be called `IPseudoElement` in AngleSharp. Most importantly this interface implies the implementation of the `IGetStyleUtils` interface. So, even though a pseudo element is not a real element, it has the most important properties, which are required for being part of the drawing process.
+
+More information can be found at:
+* [W3C CSSOM PseudoElement](http://dev.w3.org/csswg/cssom/#pseudoelement)
+* [W3C CSS3 Selectors](http://www.w3.org/TR/css3-selectors/)
+
+### Improve async parsing
+
+Asynchronous parsing is quite important. Even though standard (even large) processing may only take a few milliseconds, AngleSharp will also be used with sources that are (network) streams. There are two possible strategies: The first is to download everything before (asynchronous, and is an array of bytes), while the second is to continuously download data while processing the document. The latter has the advantage that even though the document may be long and the transfer may be broken at some point, at least parts of the document are already available.
+
+The other advantage of the second approach is the possibility of starting other downloads, while the original one is still is progress. So instead of having one download after another, we have multiple downloads at once, which uses the available bandwidth even better.
+
+AngleSharp will therefore try to implement the second approach. The `TextSource` class can already handle (network) streams well - and does use the "natively" provided asynchronous callback possibilities. Nevertheless, the `ParseAsync` method only relies on the synchronous one, wrapping it in another `Task` (which is just another `Thread` in this scenario).
+
+The idea is to provide a real asynchronous method, i.e. a method that makes use of the async methods provided in `TextSource`. This will eventually result in a lot of copy / paste with only a few changes, but it is worth the duplication. Of course, some techniques to reduce duplication have to be used to minimize maintenance.
+
+As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
+
+### Extend IWindow interface
+
+...
+
+### Complete the IDocument interface
+
+...
+
+More information can be found at:
+* [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
+
+### Event handling
+
+...
+
+More information can be found at:
+* [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
+
+### Define UI handling
+
+...
+
+### Finish style resolution
+
+...
+
+More information can be found at:
+* [W3C DOM2 View](http://www.w3.org/TR/DOM-Level-2-Style/css.html#CSS-CSSview-getComputedStyle)
+* [W3C CSSOM getComputedStyle](http://dev.w3.org/csswg/cssom/#dom-window-getcomputedstyle)
+* [W3C CSSOM resolved values](http://dev.w3.org/csswg/cssom/#resolved-values)
+
+### Rework core DOM algorithms
+
+...
+
+More information can be found at:
+* [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
+
+### Reshape CSS API
+
+...
+
+More information can be found at:
+* [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
+
+### Provide further extension points
+
+For instance an automatic file system buffer, which (obviously) requires access to the file system. Additionally storage might require access to the file system, but maybe in a different form. Also media types such as video, audio or image will require access to video and audio streaming / playing, as well as image displaying.
+
+...
