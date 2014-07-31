@@ -60,13 +60,26 @@ More information can be found at:
 * [MDN Window](https://developer.mozilla.org/en-US/docs/Web/API/Window)
 * [CSS View Model](http://www.w3.org/TR/cssom-view/)
 * [WHATWG DOM Standard](http://www.whatwg.org/specs/web-apps/current-work/#the-window-object)
+* [Selection extension](https://dvcs.w3.org/hg/editing/raw-file/tip/editing.html#dom-document-getselection)
 
 ### Complete the IDocument interface
 
-...
+The central node of a document is certainly the `IDocument` object itself. It is the owner of every attached node (directly or indirectly) and it has the connection to the `IWindow` object eventually. Currently it also has the `IConfiguration` instance attached, however, not visible from the outside (this may change in the future, but it will never be decorated with a `DomNameAttribute`).
+
+Right now the `IDocument` interface is missing some properties / methods that are included in the official specification. While some of these members do not contribute much (at least at the moment), others would certainly be interesting. One example is the `currentScript` attribute, which represents the currently executed `HTMLScriptElement`.
+
+Also the command API is not implemented, however, all the required interfaces are already integrated.
+
+All in all, the `IDocument` interface and its implemention (`Document`) need to be completely finished. It would also be nice if `Document` would be `internal`, however, further investigation in this matter is required, before a decision can be made.
 
 More information can be found at:
 * [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
+* [MDN Document](https://developer.mozilla.org/en-US/docs/Web/API/document)
+* [W3C DOM2 (HTMLDocument), now merged into Document](http://www.w3.org/TR/DOM-Level-2-HTML/html.html#ID-26809268)
+* [PointerLock extension](https://dvcs.w3.org/hg/pointerlock/raw-file/default/index.html#extensions-to-the-document-interface)
+* [CSSOM extensions](http://dev.w3.org/csswg/cssom/#extensions-to-the-document-interface)
+* [W3C DOM3 (Document)](http://www.w3.org/TR/DOM-Level-3-Core/#i-Document)
+* [W3C DOM4 (Document)](http://www.w3.org/TR/2014/WD-dom-20140710/#interface-document)
 
 ### Event handling
 
