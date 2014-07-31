@@ -49,7 +49,17 @@ As an important hint here: Any `await` call should be only used with `ConfigureA
 
 ### Extend IWindow interface
 
-...
+Central for any interaction with the DOM (at least from the perspective of a (JavaScript) developer) is the (root) context object, usually a `Window` object. AngleSharp uses the `IWindow` interface as IDL for such objects. Right now the class `AnalysisWindow`  is the only implementation. Its purpose is to be used for in-depth DOM analysis under certain different settings (device-type, resolution, geometry, ...).
+
+The main idea is that the configuration may be extended to support create a proper instance of an `IWindow` instance. This instance is then used by an `IDocument` realization. Therefore custom implementations should be normal, and not complicated.
+
+Nevertheless, right now the interface is lacking a lot of methods / properties that can be found in the official IDL. These have to be added (in a consistent way). Also it might be useful to have a default implementation, which is maybe called `Window`. Such an implementation could be used to drastically reduce the required afford for a custom implementation.
+
+More information can be found at:
+* [W3C Window Module v1](http://www.w3.org/TR/Window/)
+* [MDN Window](https://developer.mozilla.org/en-US/docs/Web/API/Window)
+* [CSS View Model](http://www.w3.org/TR/cssom-view/)
+* [WHATWG DOM Standard](http://www.whatwg.org/specs/web-apps/current-work/#the-window-object)
 
 ### Complete the IDocument interface
 
