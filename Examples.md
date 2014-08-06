@@ -91,3 +91,101 @@ Let's see some sample code:
     }
 
 The output commands try to demonstrate the differences between several ways of getting back strings from nodes. In fact the DOM property `OuterHTML` uses the `ToHtml()` version to generate the HTML code. The other variants are all different. While `ToText()` is just a helper to strip text (and omit unwanted text contents like in `<script>` tags), the other two variants behave like the official W3C specified properties, leaving everything as it is.
+
+### Connecting JavaScript evaluation
+
+The project also contains a sample JavaScript engine based on Jint (JavaScript Interpreter).
+
+The sample starts by creating a customized version based on the pre-defined `Configuration` class. Here we just include another engine, located in `AngleSharp.Scripting` (namespace and project). It is important to also enable scripting. AngleSharp knows that having script engines and using them are two different things.
+
+Here is the full sample code.
+
+    static void SimpleScriptingSample()
+    {
+        //We require a custom configuration
+        var config = new Configuration();
+
+        //Including a script engine
+        config.Register(new JavaScriptEngine());
+
+        //And enabling scripting
+        config.IsScripting = true;
+
+        //This is our sample source, we will set the title and write on the document
+        var source = @"<!doctype html>
+            <html>
+            <head><title>Sample</title></head>
+            <body>
+            <script>
+            document.title = 'Simple manipulation...';
+            document.write('<span class=greeting>Hello World!</span>');
+            </script>
+            </body>";
+        var document = DocumentBuilder.Html(source, config);
+
+        //Modified HTML will be output
+        Console.WriteLine(document.DocumentElement.OuterHtml);
+    }
+
+This code just parses the given HTML code, encounters the provided JavaScript and executes it. The JavaScript will manipulate the document at the given point, changing the title of the document and appending some more HTML to parse. In the end we will see, that the printed (serialized) HTML is different to the original one.
+
+### More complex JavaScript DOM interaction
+
+Using JavaScript with AngleSharp is no problem. In the current state we can also easily use DOM manipulation like creating elements, appending or removing them.
+
+The following example code performs DOM queries, creates new elements and removes existing ones.
+
+    static void ExtendedScriptingSample()
+    {
+        //We require a custom configuration
+        var config = new Configuration();
+
+        //Including a script engine
+        config.Register(new JavaScriptEngine());
+
+        //And enabling scripting + styling (should be enabled anyway)
+        config.IsScripting = true;
+        config.IsStyling = true;
+
+        //This is our sample source, we will do some DOM manipulation
+        var source = @"<!doctype html>
+            <html>
+            <head><title>Sample</title></head>
+            <style>
+            .bold {
+            font-weight: bold;
+            }
+            .italic {
+            font-style: italic;
+            }
+            span {
+            font-size: 12pt;
+            }
+            div {
+            background: #777;
+            color: #f3f3f3;
+            }
+            </style>
+            <body>
+            <div id=content></div>
+            <script>
+            (function() {
+            var doc = document;
+            var content = doc.querySelector('#content');
+            var span = doc.createElement('span');
+            span.id = 'myspan';
+            span.classList.add('bold', 'italic');
+            span.textContent = 'Some sample text';
+            content.appendChild(span);
+            var script = doc.querySelector('script');
+            script.parentNode.removeChild(script);
+            })();
+            </script>
+            </body>";
+        var document = DocumentBuilder.Html(source, config);
+
+        //HTML will have changed completely (e.g., no more script element)
+        Console.WriteLine(document.DocumentElement.OuterHtml);
+    }
+
+In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting` project shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
