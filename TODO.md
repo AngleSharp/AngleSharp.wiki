@@ -83,10 +83,33 @@ More information can be found at:
 
 ### Event handling
 
-...
+The ability to add or remove event listeners, along with the `dispatch` function have been included. What is missing, is the transformation of all .NET event handlers to their explicit form.
+
+Consider the following example:
+
+    public event EventListener Aborted;
+
+This is an implicit event handler. The C# compiler will create a backing delegate field, which will be initialized to `null`. The add += and remove parts -= will be used when these operators are applied on the `Aborted` field.
+
+A transformation would now result in the following code:
+
+    public event EventListener Aborted
+    {
+        add { AddEventListener(EventNames.Abort, value); }
+        remove { RemoveEventListener(EventNames.Abort, value); }
+    }
+
+Here the backing field is no longer generated. We explicitely define the add and remove methods, which will just call the `AddEventListener` / `RemoveEventListener` methods. The name of the event can be found at the MDN event reference. Usually it is the official DOM name, e.g., *onabort*, without the *on*-prefix.
+
+This will be added to the `EventNames` class as a readonly static field:
+
+    public static readonly String Abort = "abort";
+
+In the end this will save a lot of unnecessary pointers within a DOM object, which should be benificial for the performance.
 
 More information can be found at:
 * [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
+* [MDN event reference](https://developer.mozilla.org/en-US/docs/Web/Events)
 
 ### Define UI handling
 
