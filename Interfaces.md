@@ -14,3 +14,12 @@ AngleSharp already includes a CSS parser. This was one of the design goals of An
 
 Nevertheless, an HTML browser may or may not know other styling possibilities than CSS. Currently CSS is used by default (and without specifying, e.g., `text/css` in the `type` attribute). However, one could register a style parser for a certain (or multiple) such types. Following this way, it is also possible to register a custom CSS parser, overriding the currently provided one.
 
+### IScriptEngine
+
+AngleSharp does not provide a script engine by default. Of course any JavaScript engine would be a great addition, since JavaScript is the programming language of the web.
+
+However, right now there are no intentions in providing an official / integrated solution. The `AngleSharp.Scripting` project that is contained in the solution, is a sample project, to demonstrate how simple it is to write such an extension.
+
+Finally we have to think about allowing C# as a scripting language. This would certainly be possible. Backed up with scriptcs or any other solution (Roslyn?) this would be a great addition, which could also be something different. In the long run it is great that AngleSharp supports multiple scripting engines.
+
+Registering a scripting engine and providing scripting capabilities are two different pairs of shoes. AngleSharp requires the user to activate scripting (indifferent if scripting engines are available or not) before scripts are being executed.
