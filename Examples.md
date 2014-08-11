@@ -189,3 +189,60 @@ The following example code performs DOM queries, creates new elements and remove
     }
 
 In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting` project shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
+
+### Events in JavaScript and C#
+
+The beginning of the following example is exactly the same as the previous two examples. We create a custom configuration, which contains the `JavaScriptEngine` engine. After enabling scripting (and styling in this case), we can parse our document.
+
+The sample document of this example consists of a single script, that calls the `console.log` method. One time before adding a listener, another time after adding the listener.
+
+The listener is called once the document is fully loaded. This happens after executing the provided JavaScript, hence we should see this event at the end. We also registered another event listener, which will be invoked once the custom event **hello** is dispatched.
+
+    public static void EventScriptingExample()
+    {
+        //We require a custom configuration
+        var config = new Configuration();
+
+        //Including a script engine
+        config.Register(new JavaScriptEngine());
+
+        //And enabling scripting + styling (should be enabled anyway)
+        config.IsScripting = true;
+        config.IsStyling = true;
+
+        //This is our sample source, we will trigger the load event
+        var source = @"<!doctype html>
+            <html>
+            <head><title>Event sample</title></head>
+            <body>
+            <script>
+            console.log('Before setting the handler!');
+
+            document.addEventListener('load', function() {
+            console.log('Document loaded!');
+            });
+
+            document.addEventListener('hello', function() {
+            console.log('hello world from JavaScript!');
+            });
+
+            console.log('After setting the handler!');
+            </script>
+            </body>";
+        var document = DocumentBuilder.Html(source, config);
+
+        //HTML should be output in the end
+        Console.WriteLine(document.DocumentElement.OuterHtml);
+
+        //Register Hello event listener from C# (we also have one in JS)
+        document.AddEventListener("hello", (s, ev) =>
+        {
+            Console.WriteLine("hello world from C#!");
+        });
+
+        var e = document.CreateEvent("event");
+        e.Init("hello", false, false);
+        document.Dispatch(e);
+    }
+
+We also register an event listener for this custom event in C#. Here we have intelli-sense and all other comfortable tools. After initiating the event via the official API we will recognize output from both - JavaScript and C# - registered event listeners.
