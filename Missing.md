@@ -6,24 +6,14 @@ This document is supposed to give an overview over the missing functionality of 
 
 We will only list methods / functionality that is accessed from the outside, not implementation-specific methods. Such functions are listed as part of the TODO Wiki page.
 
-### Node
-
-The `Node` class is the base for every `Node`. It directly implements interfaces such as `INode` and therefore implicitely `IEventTarget`.
-
-* `void AddEventListener(String type, EventListener callback = null, Boolean capture = false)`
-* `void RemoveEventListener(String type, EventListener callback = null, Boolean capture = false)`
-* `Boolean Dispatch(IEvent ev)`
-
-The DOM event model is still missing and therefore these methods are not usable at the moment. They will be implemented, however, and should be available in one of the next releases of AngleSharp.
-
 ### Document
 
 The `Document` class is responsible for keeping the HTML DOM tree and producing DOM related objects such as elements, iterators and more. We miss the following methods:
 
-* `IEvent CreateEvent(String type)`
 * `IDocument OpenNew(String type = "text/html", String replace = null)`
+* `DefaultView` is just a dummy field
 
-Since the DOM event model is not implemented in the current version, the first point is an obvious miss. The second method will be implemented in v0.7 the latest.
+These two methods will be implemented in v0.7. They both require the (current) browsing context, which will be created / set over the provided configuration. Having a browsing context is optional, to limit AngleSharp.
 
 ### CSS (Properties)
 
