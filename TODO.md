@@ -8,6 +8,8 @@ There are interfaces like `IMutationObserver`, `IMutationObserverInit` and `IMut
 
 These interfaces can act like generic notification listeners, that fire when something in the DOM changes. They would be also used internally by nodes, which may need to know when their content changes. As an example: The `HTMLStyleElement` needs to know when its content changes, since the new content has to be parsed and evaluated.
 
+*Status*: Implementation missing.
+
 More information can be found at:
 * [HTML5 Rocks Introduction](http://updates.html5rocks.com/2012/02/Detect-DOM-changes-with-Mutation-Observers)
 * [MDN Mutation Observer](https://developer.mozilla.org/en/docs/Web/API/MutationObserver)
@@ -20,6 +22,8 @@ An URI parser has been included within AngleSharp. This parser is nearly finishe
 
 What is required is a really slim `Uri` like type. The one from .NET should only be used for external interfaces. The `Location` object must be live, i.e., it must be possible to attach handlers (internally), that fire when the content changes. This is necessary, as, e.g., a `Document` needs to know if a part of the Uri changed. If, for instance, the hash part (in Uri usually called fragment) changes, a `HashChanged` event has to be fired (from the `Document`). Otherwise, if any other part changed, the `Document` has to be reloaded.
 
+*Status*: Connection, callings and handlers missing.
+
 More information can be found at:
 * [W3C Location IDL](http://www.w3.org/TR/html5/browsers.html#the-location-interface)
 * [WHATWG URL Standard](http://url.spec.whatwg.org/)
@@ -30,6 +34,8 @@ More information can be found at:
 CSS provides several extensions to the DOM described in the HTML standard. One of these extensions is the integration of so-called pseudo elements. These elements do not really exist in the DOM, however, they can be queried and they are also part of the visual tree.
 
 A pseudo element is not like a real element, and it only implements a special interface IDL, which will be called `IPseudoElement` in AngleSharp. Most importantly this interface implies the implementation of the `IGetStyleUtils` interface. So, even though a pseudo element is not a real element, it has the most important properties, which are required for being part of the drawing process.
+
+*Status*: Completely missing.
 
 More information can be found at:
 * [W3C CSSOM PseudoElement](http://dev.w3.org/csswg/cssom/#pseudoelement)
@@ -47,6 +53,8 @@ The idea is to provide a real asynchronous method, i.e. a method that makes use 
 
 As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
 
+*Status*: Completely missing.
+
 ### Extend IWindow interface
 
 Central for any interaction with the DOM (at least from the perspective of a (JavaScript) developer) is the (root) context object, usually a `Window` object. AngleSharp uses the `IWindow` interface as IDL for such objects. Right now the class `AnalysisWindow`  is the only implementation. Its purpose is to be used for in-depth DOM analysis under certain different settings (device-type, resolution, geometry, ...).
@@ -54,6 +62,8 @@ Central for any interaction with the DOM (at least from the perspective of a (Ja
 The main idea is that the configuration may be extended to support create a proper instance of an `IWindow` instance. This instance is then used by an `IDocument` realization. Therefore custom implementations should be normal, and not complicated.
 
 Nevertheless, right now the interface is lacking a lot of methods / properties that can be found in the official IDL. These have to be added (in a consistent way). Also it might be useful to have a default implementation, which is maybe called `Window`. Such an implementation could be used to drastically reduce the required afford for a custom implementation.
+
+*Status*: In preparation for v0.7.
 
 More information can be found at:
 * [W3C Window Module v1](http://www.w3.org/TR/Window/)
@@ -71,6 +81,8 @@ Right now the `IDocument` interface is missing some properties / methods that ar
 Also the command API is not implemented, however, all the required interfaces are already integrated.
 
 All in all, the `IDocument` interface and its implemention (`Document`) need to be completely finished. It would also be nice if `Document` would be `internal`, however, further investigation in this matter is required, before a decision can be made.
+
+*Status*: In preparation for v0.7.
 
 More information can be found at:
 * [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
@@ -107,17 +119,35 @@ This will be added to the `EventNames` class as a readonly static field:
 
 In the end this will save a lot of unnecessary pointers within a DOM object, which should be benificial for the performance.
 
+*Status*: Most parts ready, some events are not included in their corresponding interfaces.
+
 More information can be found at:
 * [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
 * [MDN event reference](https://developer.mozilla.org/en-US/docs/Web/Events)
+* [W3C DOM3 events](http://www.w3.org/TR/DOM-Level-3-Events)
+* [W3C UIEvent extension](https://dvcs.w3.org/hg/d4e/raw-file/tip/source_respec.htm)
 
 ### Define UI handling
 
-...
+Most of this section is an extension to `IWindow`. We require a few points:
+
+* UI specific tree traversal, keeping track of styling
+* The event loop (right now placed in `Document`)
+* ...
+
+Most of these things will be more obvious once a sample renderer implementation will be done and released. This will happen after v0.7, probably in September or more likely in October.
+
+*Status*: Completely missing.
 
 ### Finish style resolution
 
-...
+On a simple level the style resolution is already finished. However, with pseudo elements still missing, the `IWindow` being unfinished and other open questions, it is not possible to consider style resolution being solved.
+
+In v0.7 there won't be any change (besides bugfixes and some minor feature updates) to the current status. First the CSS object model has to be refined / finished. Once the generated CSS tree is satisfying the style resolution will be on the list.
+
+As a fact the style resolution is really important for (any) rendering project. Having style information is the most important thing for drawing the visual tree. In the end the visual tree is mostly based on the style information. The general rule is: Style + Text = presentation.
+
+*Status*: Will be finished after the CSSOM is finished.
 
 More information can be found at:
 * [W3C DOM2 View](http://www.w3.org/TR/DOM-Level-2-Style/css.html#CSS-CSSview-getComputedStyle)
@@ -126,14 +156,24 @@ More information can be found at:
 
 ### Rework core DOM algorithms
 
-...
+The core DOM algorithms have been implemented using MDN and W3C documentation. Nevertheless, it has been obvious, that some of these inner workings do not work as expected in edge cases. Therefore the WHATWG documentation will be considered, as it provides more detailed information with more related information.
+
+As a side-effect the API will also be adapted partially. In the end this will not only be benifical from a standard compliance perspective, but also for users. Edge cases have to work not only within the HTML5 parser, but also during DOM interaction.
+
+*Status*: Already started and core reworked for v0.7.
 
 More information can be found at:
 * [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
 
 ### Reshape CSS API
 
-...
+The HTML API has been completely reworked. Now that (nearly) everything is an interface, the API is much more obvious. Wrapping, extending or testing things is easier and offers less constraints than before.
+
+The same principles are being applied for CSS. However, before one would blindly provide an interface for every (CSS) property, we need to be sure, that the API of the property is suited. Currently there is nothing available in the official specification. Nevertheless, to make AngleSharp effective and useful for working with CSS, an object-oriented API is required.
+
+Using just strings is useful in JavaScript, but not in a language like C# (or F#, VB, ...). We want the compiler to check rules, detect errors and help us by telling the IDE what methods and properties are available. Therefore a non-standard object-oriented API has to be implemented. It will be quite similar to the current one, but easier to understand and more effective.
+
+*Status*: Started, maybe ready for v0.7.
 
 More information can be found at:
 * [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
@@ -142,13 +182,33 @@ More information can be found at:
 
 For instance an automatic file system buffer, which (obviously) requires access to the file system. Additionally storage might require access to the file system, but maybe in a different form. Also media types such as video, audio or image will require access to video and audio streaming / playing, as well as image displaying.
 
-...
+It is highly likely that v0.7 will already introduce some media extensions, such as gathering image or audio information (from raw bytes), or accessing the storage for the offline API. This will also introduce the extended configuration pipeline.
+
+The extended configuration pipeline will be the core during DOM interaction. While the parser is the core during source parsing, the configuration pipeline contains all related data.
+
+Already available are, e.g.:
+
+* Style parsers
+* Scripting engines
+* HTTP requester
+
+Missing among others are:
+
+* Mime to media type
+* Resource database
+* Local storage
+
+The ultimate goal is to have a multitude of extension points, which can then be fully customized, extended and used. This way AngleSharp stays quite atomic (parsers, DOM) and provides the abilities to grow (beyond local). A headless browser that is fully customizable and extensible.
+
+*Status*: Started.
 
 ### Possibility of (simple?) XPath parsing
 
 Right now CSS selectors is the way of querying the document. Nevertheless, there are people who are quite dissatisfied with this solution. Most of those people are not web developers, and are familiar with even more powerful queries in the form of XPath. Unfortunately XPath is currently not support on a standard level.
 
 It must be evaluated how much effort / code a XPath query engine (simple is enough, but it is has to be standard conform) requires. If it could be implemented with limited time efforts, then it should be included. Otherwise the possibility of including other / arbitrary query engines must be evaluated. In general this could be a very interesting path.
+
+*Status*: Completely missing.
 
 More information can be found at:
 * [W3C XPathEvaluator IDL](http://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator)
