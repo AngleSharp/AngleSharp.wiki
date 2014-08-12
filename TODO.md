@@ -213,3 +213,17 @@ It must be evaluated how much effort / code a XPath query engine (simple is enou
 More information can be found at:
 * [W3C XPathEvaluator IDL](http://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator)
 * [W3C XPath Specification](http://www.w3.org/TR/xpath/)
+
+### Browsing context
+
+Right now AngleSharp tries to be purely focused on doing a great job in parsing HTML (and CSS), however, at a later stage one might want to build more on top of this library. Therefore (and to be fully W3C conform), the ability to register / create / open a real browsing context is required.
+
+A browsing context connects various parts. It contains a list with the (previous) documents and knows what document is currently viewed. It provides the `IWindowProxy` implementation, which forwards every call to the `IWindow` object of the currently active document.
+
+Currently the specification is evaluated and a proper interface is planned. AngleSharp will not provide a default implementation, as this would be too application specific. The details, especially the relation between a browsing context and the configuration instance implementing `IConfiguration` has to be refined.
+
+*Status*: Planned for v0.7.
+
+More information can be found at:
+* [W3C browsers spec.](http://www.w3.org/TR/2013/CR-html5-20130806/browsers.html#windows)
+* [WHAT about browsing](http://www.whatwg.org/specs/web-apps/current-work/multipage/browsers.html)
