@@ -190,7 +190,7 @@ The following example code performs DOM queries, creates new elements and remove
 
 In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting` project shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
 
-### Events in JavaScript and C#
+### Events in JavaScript and C&#35;
 
 The beginning of the following example is exactly the same as the previous two examples. We create a custom configuration, which contains the `JavaScriptEngine` engine. After enabling scripting (and styling in this case), we can parse our document.
 
