@@ -10,7 +10,6 @@ We will only list methods / functionality that is accessed from the outside, not
 
 The `Document` class is responsible for keeping the HTML DOM tree and producing DOM related objects such as elements, iterators and more. We miss the following methods:
 
-* `IDocument OpenNew(String type = "text/html", String replace = null)`
 * `DefaultView` is just a dummy field
 
 These two methods will be implemented in v0.7. They both require the (current) browsing context, which will be created / set over the provided configuration. Having a browsing context is optional, to limit AngleSharp.

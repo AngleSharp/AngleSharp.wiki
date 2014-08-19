@@ -22,10 +22,11 @@ An URI parser has been included within AngleSharp. This parser is nearly finishe
 
 What is required is a really slim `Uri` like type. The one from .NET should only be used for external interfaces. The `Location` object must be live, i.e., it must be possible to attach handlers (internally), that fire when the content changes. This is necessary, as, e.g., a `Document` needs to know if a part of the Uri changed. If, for instance, the hash part (in Uri usually called fragment) changes, a `HashChanged` event has to be fired (from the `Document`). Otherwise, if any other part changed, the `Document` has to be reloaded.
 
-*Status*: Connection, callings and handlers missing.
+*Status*: Included, but events not handled at the moment.
 
 More information can be found at:
 * [W3C Location IDL](http://www.w3.org/TR/html5/browsers.html#the-location-interface)
+* [W3C URL Definition](http://www.w3.org/TR/url/)
 * [WHATWG URL Standard](http://url.spec.whatwg.org/)
 * [RFC3986 Specification](https://datatracker.ietf.org/doc/rfc3986/)
 
@@ -53,7 +54,7 @@ The idea is to provide a real asynchronous method, i.e. a method that makes use 
 
 As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
 
-*Status*: Completely missing.
+*Status*: Started implementation, but not in the final state yet.
 
 ### Extend IWindow interface
 
@@ -119,7 +120,7 @@ This will be added to the `EventNames` class as a readonly static field:
 
 In the end this will save a lot of unnecessary pointers within a DOM object, which should be benificial for the performance.
 
-*Status*: Most parts ready, some events are not included in their corresponding interfaces.
+*Status*: Finished, not all event arguments included.
 
 More information can be found at:
 * [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
@@ -135,7 +136,9 @@ Most of this section is an extension to `IWindow`. We require a few points:
 * The event loop (right now placed in `Document`)
 * ...
 
-Most of these things will be more obvious once a sample renderer implementation will be done and released. This will happen after v0.7, probably in September or more likely in October.
+Most of these things will be more obvious once a sample renderer implementation will be done and released. This will happen after v0.7, probably in October or more likely in November.
+
+The core source should be a browsing context. This, however, is a point on its own. A browsing context will be superior to `IWindow` instances, which are tightly bound to `IDocument` instances. A browsing context will also carry the device information, which is currently available at the `IWindow` level.
 
 *Status*: Completely missing.
 
@@ -147,7 +150,7 @@ In v0.7 there won't be any change (besides bugfixes and some minor feature updat
 
 As a fact the style resolution is really important for (any) rendering project. Having style information is the most important thing for drawing the visual tree. In the end the visual tree is mostly based on the style information. The general rule is: Style + Text = presentation.
 
-*Status*: Will be finished after the CSSOM is finished.
+*Status*: Will be finished after the CSSOM is finished. This will likely happen for v0.8.
 
 More information can be found at:
 * [W3C DOM2 View](http://www.w3.org/TR/DOM-Level-2-Style/css.html#CSS-CSSview-getComputedStyle)
@@ -160,7 +163,7 @@ The core DOM algorithms have been implemented using MDN and W3C documentation. N
 
 As a side-effect the API will also be adapted partially. In the end this will not only be benifical from a standard compliance perspective, but also for users. Edge cases have to work not only within the HTML5 parser, but also during DOM interaction.
 
-*Status*: Already started and core reworked for v0.7.
+*Status*: The core algorithms have been implemented.
 
 More information can be found at:
 * [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
@@ -173,7 +176,7 @@ The same principles are being applied for CSS. However, before one would blindly
 
 Using just strings is useful in JavaScript, but not in a language like C# (or F#, VB, ...). We want the compiler to check rules, detect errors and help us by telling the IDE what methods and properties are available. Therefore a non-standard object-oriented API has to be implemented. It will be quite similar to the current one, but easier to understand and more effective.
 
-*Status*: Started, maybe ready for v0.7.
+*Status*: Started, will be ready for v0.7.
 
 More information can be found at:
 * [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
@@ -213,3 +216,67 @@ It must be evaluated how much effort / code a XPath query engine (simple is enou
 More information can be found at:
 * [W3C XPathEvaluator IDL](http://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator)
 * [W3C XPath Specification](http://www.w3.org/TR/xpath/)
+
+### Include Touch events
+
+There are several events in the DOM. Even though, some of these events are just plain notifications, others may transport custom data. In this group we find classics such as keyboard or mouse events. The W3C also created special touch events, which carry touch data in form of a list of touch points.
+
+The purpose of this task is to supply all required interface, implementations and extension points to allow the creation and handling of touch events. This will extend the `IDocument`, `IElement` and other existing interfaces. This will also create new interfaces such as `ITouchEvent` or `ITouchList`.
+
+There are no tricky algorithms, touch implementation or OS specific bindings to create. This is just the layer that allows creation of POD objects.
+
+*Status*: Started, will be available in v0.7.
+
+More information can be found at:
+* [W3C Touch events Recommendation](http://www.w3.org/TR/touch-events/)
+
+### MathML
+
+MathML is a markup language that should allow writing equations like LaTeX. Therefore MathML has special tags, which carry a semantic meaning, such as being an operator, an identifier, a symbol, space, raw text and much more. HTML5 allows embedding of MathML by specification.
+
+Right now AngleSharp can handle MathML as foreign elements in HTML. This is the way it should be. There are no plans to support "Math documents" or similar constructs. However, right now AngleSharp is limited to only a few MathML elements. All other elements will be regarded as a general `MathElement` element, with a custom `NodeName`.
+
+There are several reasons to include more information on the MathML (sub) DOM. Therefore it is crucial to include all other specifically defined elements in AngleSharp. In the end the `MathFactory` has to be extended to also support these other elements. That should be sufficient to support MathML.
+
+It has to be investigated if other properties, such as special entities, need to be included as well. If so, the question is: How to change the entity retrieval mode? There are several options, but the solution has to be robust, easy to extend, and well-performing.
+
+*Status*: Basics included, shifted back to v0.8 to v1.0.
+
+More information can be found at:
+* [W3C MathML 3.0 TR](http://www.w3.org/TR/MathML3/)
+
+### SVG
+
+SVG is an XML based vector file format. HTML5 allows embedding SVG images in the document by specification. Some older browsers may require SVG images to be referenced (externally). AngleSharp supports HTML5 and therefore allows SVG to be included directly in the document.
+
+Even though there are no plans for a "Math document", AngleSharp should consider having an "SVG document" in form of using the `IXmlDocument` interface (with the `XMLDocument` implementation). That way external SVG images can be parsed as well. It is yet unclear, if such documents will just use the HTML parser, or if the XML parser will be revived for this. If so it will be probably downgraded, to drop support for DTD and others. That way, the XML parser will be non-validating. This is probably the best solution.
+
+There are lots of special elements and attributes, which need to be covered. In the end, however, this effort will be much less than implementing the HTML DOM.
+
+*Status*: Basics included, shifted back to v0.9 / v1.0.
+
+More information can be found at:
+* [W3C SVG 1.1 TR](http://www.w3.org/TR/SVG11/)
+
+### Slimming AngleSharp
+
+AngleSharp is not really giant, but it is continuously growing. While the project will never drop its core consisting of
+
+* HTML parser,
+* CSS parser,
+* (Core) IDL interfaces,
+* (Core) DOM implementation,
+* configuration and extensions,
+
+some of the contained abilities should be moved to other (extension) projects. Beginning with the completion of v0.8 a major evaluation will begin, to determine which parts are core / important and which are extensions. The main purpose of this evaluation will be:
+
+* The keep AngleSharp small for small tasks
+* To reduce the footprint
+* Making AngleSharp even more extensible
+* Providing extensions only if they are required
+
+So if one includes AngleSharp just to parse a few lines of HTML, or a single HTML document, this task should be possible only with the core library. If one wants to make screenshots of webpages, emulate a full browsing context, or integrate JavaScript fully with AngleSharp (not just on top of a document), then the extensions are here to help.
+
+In the end the idea is to give users only what they need, not more. If they want more, they can opt-in by getting more advanced NuGet packages, which work as extensions for the core library.
+
+*Status*: Continuous investigation. Shifted back to v0.9 / v1.0.
