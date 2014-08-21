@@ -1,5 +1,15 @@
 ## Change log
 
+### Version 0.6.1
+
+- Minor bug fixes
+- DOM Events
+- Configuration improved
+- Performance improvements
+- Url origin
+- Core algorithms changed [WHATWG]
+- Scripting and styling interfaces
+
 ### Version 0.6.0
 
 - Refactored DOM model
