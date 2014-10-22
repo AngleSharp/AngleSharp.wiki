@@ -42,6 +42,29 @@ More information can be found at:
 * [W3C CSSOM PseudoElement](http://dev.w3.org/csswg/cssom/#pseudoelement)
 * [W3C CSS3 Selectors](http://www.w3.org/TR/css3-selectors/)
 
+### CSSOM view module
+
+Rendering might be one of the most interesting aspects of AngleSharp. AngleSharp won't cover rendering directly. Instead, it will be easy to hook up a custom rendering engine. A (sample) library will probably be provided, like with the AngleSharp.Scripting one, which serves as an example for including a JavaScript engine. One of the cornerstones of rendering is including the CSSOM view module, which specifies a lot of methods, interfaces and more. This will be crucial when connecting to a real device, such as a screen. Also fake devices, which might be used for analysis (see `AnalysisWindow`), profit from the CSSOM view module.
+
+Not all interfaces and methods have to be implemented / provided by the core AngleSharp library. Instead one of the main tasks in this work package is to determine a good hierachy, which provides both, flexibility and information, which can be used for many purposes.
+
+*Status*: Partially included. Most of these things will be determined once rendering (ext. library) is scratched.
+
+More information can be found at:
+* [W3C CSSOM](http://dev.w3.org/csswg/cssom-view/)
+
+### WebIDL attributes
+
+The Interface Definition Language (IDL) is used for describing the interfaces accessible from languages such as JavaScript. AngleSharp implements the named interface and algorithms. However, the naming has been changed (sometimes more, sometimes less). In order to automate wrapper generation for, e.g., JavaScript engines, and documentation generators, AngleSharp provides a custom attribute called `DomNameAttribute`. This attribute decorates methods, properties, types and more. Finally one is able to get the `OfficialName` by querying the corresponding `Type` instance.
+
+There are more such attributes, which reveal more sophisticated properties of a member. An example would be if the method should actually be treated like an index getter or setter (or both). Maybe setting a property should be redirected to a property of the property. There are many specified actions, that are described in the official IDL language. Some of these are easy to deduce by using reflection, some might require the help of a custom attribute.
+
+This work package deals with finding important IDL constructs. Then a proper way of dealing with them (e.g., decoration with a custom attribute) has to be found. Finally the existing interfaces need to investigated / extended, depending on what has been decided in the second step.
+
+*Status*: Most important ones included as attributes, more to come.
+
+* [W3C WebIDL](http://www.w3.org/TR/WebIDL/)
+
 ### Improve async parsing
 
 Asynchronous parsing is quite important. Even though standard (even large) processing may only take a few milliseconds, AngleSharp will also be used with sources that are (network) streams. There are two possible strategies: The first is to download everything before (asynchronous, and is an array of bytes), while the second is to continuously download data while processing the document. The latter has the advantage that even though the document may be long and the transfer may be broken at some point, at least parts of the document are already available.
@@ -54,7 +77,7 @@ The idea is to provide a real asynchronous method, i.e. a method that makes use 
 
 As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
 
-*Status*: Started implementation, but not in the final state yet.
+*Status*: Implementation seems to be sufficiently asynchronous, but further tests (e.g. is the chosen buffer-size large enough?) are still required.
 
 ### Extend IWindow interface
 
