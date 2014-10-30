@@ -53,6 +53,17 @@ Not all interfaces and methods have to be implemented / provided by the core Ang
 More information can be found at:
 * [W3C CSSOM](http://dev.w3.org/csswg/cssom-view/)
 
+### Rendering
+
+Okay, so here it is. There will be rendering, however, not directly within AngleSharp. However, to see what is (still) definitely required from a core perspective, a reference implementation has to be provided. This implementation should follow the official standard described in the CSS 2.1 specification and modules that arrived later.
+
+*Status*: Sketched, outlined, but nothing happened so far.
+
+More information can be found at:
+* [W3C CSS 2.1 specification](http://www.w3.org/TR/CSS21/)
+* [HTML Renderer project](https://github.com/ArthurHub/HTML-Renderer)
+* [MDN Visual Formatting](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Visual_formatting_model)
+
 ### WebIDL attributes
 
 The Interface Definition Language (IDL) is used for describing the interfaces accessible from languages such as JavaScript. AngleSharp implements the named interface and algorithms. However, the naming has been changed (sometimes more, sometimes less). In order to automate wrapper generation for, e.g., JavaScript engines, and documentation generators, AngleSharp provides a custom attribute called `DomNameAttribute`. This attribute decorates methods, properties, types and more. Finally one is able to get the `OfficialName` by querying the corresponding `Type` instance.
