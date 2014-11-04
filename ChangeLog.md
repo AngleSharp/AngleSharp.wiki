@@ -1,5 +1,15 @@
 ## Change log
 
+### Version 0.7.0
+
+- Native (callback based) async parsing
+- Interfaces for resource loading defined
+- Browsing context available / creation possible
+- Extension methods to `IConfiguration` available
+- More attributes added
+- Namespace changes for the attributes 
+- CSS property architecture finalized
+
 ### Version 0.6.1
 
 - Minor bug fixes
