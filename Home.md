@@ -18,7 +18,8 @@ Want to start developing AngleSharp? Great, here is a list of useful pages:
 
 Additionally a little bit of background information and some example can be found on **CodeProject**.
 
-* [CodeProject article](http://www.codeproject.com/Articles/609053/AngleSharp)
+* [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)
+* [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)
 
 A (surely not complete) list of apps written with the help of AngleSharp (feel free to contact us for being named here)
 
