@@ -62,13 +62,13 @@ The following image shows the outcome of running this test.
 
 Note that we took the lowest wall-time in 20 trials. The outcome details change slightly if we take the average - since AngleSharp has more code-paths and therefore requires a greater mix in warm-up runs than the HAP, however, the overall outcome is still the same with AngleSharp being faster.
 
-The only entry where HAP excels is "GoogleNews". This is, however, a false impression. The true speedup comes from omitting the (large) inline style-sheet. Here AngleSharp has to parse CSS as well, which of course takes some additional time.
+The only entry where HAP excels is "GoogleNews". This is, however, a false impression. The true speedup comes from omitting the (large) inline style-sheet. Here AngleSharp has to parse CSS as well, which of course takes some additional time. The official benchmark program below excludes such edge cases by disabling CSS parsing (therefore only HTML parsing is benchmarked as intended).
 
 ## Comparison with CsQuery / validator.nu HTML parser
 
 The CsQuery project aims to be a C# port of jQuery. To parse HTML a port of the validator.nu HTML5 engine has been selected. The validity of the resulting DOM should therefore on an equal level as AngleSharp, however, since it is a port it will not use some features of C#, and will probably have some overhead. The above image also includes the performance measurement for the HTML parser.
 
-The parsing performance is definitely worse than AngleSharp. AngleSharp has been measured in an early stage (v0.3.6), i.e. it is likely that the performance of AngleSharp will increase even further. While the CsQuery project is ambitious and contains some interesting ideas and features, AngleSharp tries to solve the problem from the other side - follow the standards first and add nice features on top afterwards. The past has shown that implementing fancy features or a non-standard, but better, API first, will lead to problems later on.
+The parsing performance is definitely worse than AngleSharp. AngleSharp has been measured in an early stage (v0.7.0), i.e. it is likely that the performance of AngleSharp will increase even further. While the CsQuery project is ambitious and contains some interesting ideas and features, AngleSharp tries to solve the problem from the other side - follow the standards first and add nice features on top afterwards. The past has shown that implementing fancy features or a non-standard, but better, API first, will lead to problems later on.
 
 ## Comparison with other solutions
 
@@ -80,43 +80,48 @@ This is also the reason for excluding Majestic from the performance comparison. 
 
 Currently the performance of AngleSharp is quite satisfying. On an Intel i5 system with 4 GB of RAM we could gather the following statistics (from the official benchmark program).
 
-                               RUNNING TESTS (v0.6.0)
+                                 RUNNING TESTS (v0.7.0)
     ============================================================================
                            AngleSharp           CsQuery        HTMLAgilityPack
     ----------------------------------------------------------------------------
-    amazon                    65ms               72ms               18ms
-    blogspot                   1ms                2ms                5ms
-    smashing                   5ms                2ms                1ms
-    youtube                   25ms               84ms               26ms
+    amazon                    10ms               15ms               12ms
+    blogspot                   1ms                1ms                4ms
+    smashing                   1ms                1ms                1ms
+    youtube                   43ms               38ms               26ms
     weibo                      0ms                0ms                0ms
-    en.wikipedia               9ms                7ms                4ms
-    w3                         2ms                4ms                3ms
-    yahoo                     12ms               21ms               30ms
-    google                     1ms                1ms                5ms
-    linkedin                   3ms                4ms                3ms
-    pinterest                  2ms                3ms                5ms
-    news.google               33ms               68ms               45ms
-    baidu                      0ms                0ms                1ms
-    codeproject                4ms               12ms                8ms
-    ebay                      13ms               31ms               11ms
-    msn                        7ms               14ms               10ms
-    nbc                        6ms               13ms               10ms
-    qq                        29ms               703ms              48ms
-    florian-rappl              0ms                1ms                0ms
-    stackoverflow             10ms               35ms               18ms
-    html5rocks                 0ms                1ms                1ms
+    en.wikipedia               5ms                3ms                5ms
+    w3                         3ms                2ms                2ms
+    yahoo                      9ms               17ms               25ms
+    google                     1ms                1ms                4ms
+    linkedin                   2ms                3ms                3ms
+    pinterest                  1ms                1ms                4ms
+    news.google               34ms               36ms               46ms
+    baidu                      0ms                2ms                5ms
+    codeproject                6ms                5ms                6ms
+    ebay                      10ms               13ms               11ms
+    msn                        6ms                6ms                7ms
+    nbc                        6ms                7ms                7ms
+    qq                        18ms               718ms              51ms
+    florian-rappl              1ms                0ms                0ms
+    stackoverflow             14ms               14ms               14ms
+    html5rocks                 1ms                0ms                0ms
     live                       0ms                0ms                0ms
-    taobao                    18ms               21ms                6ms
-    huffingtonpost            16ms               29ms               19ms
-    wordpress                  0ms                1ms                0ms
-    myspace                    8ms               37ms               14ms
-    flickr                     6ms                8ms               17ms
-    godaddy                    5ms               13ms                8ms
-    reddit                     9ms               23ms               14ms
-    nytimes                    8ms               22ms               13ms
+    taobao                    10ms               19ms                7ms
+    huffingtonpost            16ms               13ms               15ms
+    wordpress                  0ms                0ms                0ms
+    myspace                   10ms               24ms               14ms
+    flickr                     3ms                7ms               14ms
+    godaddy                    6ms                5ms                6ms
+    reddit                     9ms               11ms                9ms
+    nytimes                   11ms               12ms               10ms
+    peacekeeper.futu...        1ms                0ms                2ms
+    pcmag                     14ms               15ms               19ms
+    sitepoint                  2ms                4ms                5ms
+    html5test                  0ms                0ms                1ms
+    spiegel                   21ms               15ms               16ms
     ----------------------------------------------------------------------------
-    Fastest                    25                  0                  5
+    Fastest                    16                 14                  5
 
 This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative run has to consider lots of repeats and runs.
 
-At the moment the performance of AngleSharp seems to be better than CsQuery and about equal to HAP.
+At the moment the performance of AngleSharp seems to be better than HAP and about equal to CsQuery.
