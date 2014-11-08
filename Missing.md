@@ -1,10 +1,18 @@
 ## Missing implementation
 
-Current status: Last release (**v0.6**).
+Current status: Last release (**v0.7**).
 
 This document is supposed to give an overview over the missing functionality of AngleSharp. Every feature listed here will eventually be part of the final AngleSharp v1.0 release. In particular the following methods / classes have not been implemented yet. 
 
 We will only list methods / functionality that is accessed from the outside, not implementation-specific methods. Such functions are listed as part of the TODO Wiki page.
+
+### Extensions
+
+These are extension methods for a possible multitude of types.
+
+* `QueryXpath` is currently not implemented - contribution welcome
+
+Extension methods are usually only available, when they are implemented. Therefore the ones mentioned above are exceptions to this rule and should be considered avoided.
 
 ### Document
 
@@ -36,4 +44,4 @@ Some examples of missing properties:
 * `WritingMode`
 * `Zoom`
 
-Some of these might be outdated and therefore should be removed from the `ICssStyleDeclaration` interface anyway. If this is the case then no corresponding `CSSProperty` specialization has to be created.
+Some of these might be outdated and therefore should be removed from the `ICssStyleDeclaration` interface anyway. If this is the case then no corresponding `ICssProperty` specialization has to be created.
