@@ -1,5 +1,13 @@
 ## Change log
 
+### Version 0.8.0 (in preparation)
+
+- DOM ranges are (weakly) connected and updated
+- Mutation callbacks are now included
+- Implemented parsing keyframe selectors
+- CSS document (rule) functions are checked
+- `HTMLObjectElement` can be serviced
+
 ### Version 0.7.0
 
 - Native (callback based) async parsing
