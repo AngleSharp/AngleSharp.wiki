@@ -26,6 +26,7 @@ A (surely not complete) list of apps written with the help of AngleSharp (feel f
 * [One Love](http://apps.microsoft.com/windows/en-us/app/one-love/d2018361-ab62-4c5c-b5e9-a2a30e9691ab/m/ROW)
 * [Slitastic](http://www.codeproject.com/Articles/635928/Slitastic)
 * [Sumerics](http://www.appup.com/app-details/sumerics)
+* [Hacky News](http://www.windowsphone.com/en-us/store/app/hacky-news/5e5a14a9-d08b-45ee-a5c2-b44713868af7)
 
 If you still need some arguments for using AngleSharp (over similar libraries) then here we go:
 
