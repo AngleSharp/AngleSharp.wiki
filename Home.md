@@ -18,13 +18,15 @@ Want to start developing AngleSharp? Great, here is a list of useful pages:
 
 Additionally a little bit of background information and some example can be found on **CodeProject**.
 
-* [CodeProject article](http://www.codeproject.com/Articles/609053/AngleSharp)
+* [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)
+* [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)
 
 A (surely not complete) list of apps written with the help of AngleSharp (feel free to contact us for being named here)
 
 * [One Love](http://apps.microsoft.com/windows/en-us/app/one-love/d2018361-ab62-4c5c-b5e9-a2a30e9691ab/m/ROW)
 * [Slitastic](http://www.codeproject.com/Articles/635928/Slitastic)
 * [Sumerics](http://www.appup.com/app-details/sumerics)
+* [Hacky News](http://www.windowsphone.com/en-us/store/app/hacky-news/5e5a14a9-d08b-45ee-a5c2-b44713868af7)
 
 If you still need some arguments for using AngleSharp (over similar libraries) then here we go:
 

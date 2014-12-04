@@ -1,8 +1,8 @@
 ## AngleSharp API
 
-AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can just go forward and use the `DocumentBuilder` located in the `AngleSharp` namespace. This namespace also contains general types, that might be useful when working with the DOM.
+AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can just go forward and use the `DocumentBuilder` located in the `AngleSharp` namespace. This namespace also contains some types with extension methods and a `Url` class that strictly follows the algorithms described in the WHATWG specification.
 
-In particular the following structures are used within the CSSOM:
+The `AngleSharp.Css` namespace contains a set of types used in the CSSOM, particularly with declarations:
 
 * `Angle` to represent angular values
 * `Color` to represent color (ARGB) values
@@ -15,11 +15,13 @@ In particular the following structures are used within the CSSOM:
 * `Time` to represent time (spans)
 * `TransformMatrix` to store tranformation information
 
-The main namespace also features the attributes being used to decorate the interfaces (and enumerations and delegates). Here we have:
+The `AngleSharp.Attributes` namespace also features the attributes being used to decorate the interfaces (and enumerations and delegates). Here we have:
 
 * `DomAccessorAttribute` for defining special accessors such as getters, setters or deleters
 * `DomHistoricalAttribute` to indicate an obsolete status
 * `DomDescriptionAttribute` to store a description string for a DOM part
+* `DomNoInterfaceObjectAttribute` to declare a type being interfaced only, i.e. no object realization available
+* `DomPutForwardsAttribute` to set the name of the method of the related object, where input should be forwarded
 * `DomNameAttribute` to represent the original API name
 
 The API of the interfaces / DOM objects has been changed in such a way, that it is still the original DOM API (nothing is missing), but with naming and types being .NET conform and (hopefully) easier to work with.
@@ -40,8 +42,7 @@ The following example sets some values of the default `Configuration` implementa
 		IsStyling = false,
 		IsScripting = false,
 		IsEmbedded = false,
-		Language = "de",
-		UseQuirksMode = false
+		Language = "de"
 	};
 
 Some of these properties haven't been changed in the previous example. For instance the `AllowRequests` property is already set to `false` by default.
@@ -76,3 +77,5 @@ Let's see an example of extending the default implementation:
 	}
 
 Implementing the interface is also possible, but of course much more work, since every property needs to be included again. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup.
+
+The configuration has some useful extension methods. In general it is a good idea to offer extension methods for `IConfiguration` or `Configuration` (if adding or removing services is required). This enables an easy usage.
