@@ -31,7 +31,7 @@ In the most simple case you have already a document source and want it to be par
             //Do something with document like the following
 
             Console.WriteLine("Serializing the (original) document:");
-            Console.WriteLine(document.DocumentElement.OuterHtml));
+            Console.WriteLine(document.DocumentElement.OuterHtml);
 
             var p = document.CreateElement("p");
             p.TextContent = "This is another paragraph.";
@@ -40,7 +40,7 @@ In the most simple case you have already a document source and want it to be par
             document.Body.AppendChild(p);
 
             Console.WriteLine("Serializing the document again:");
-            Console.WriteLine(document.DocumentElement.OuterHtml));
+            Console.WriteLine(document.DocumentElement.OuterHtml);
         }
     }
 
