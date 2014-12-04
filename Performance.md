@@ -78,44 +78,63 @@ This is also the reason for excluding Majestic from the performance comparison. 
 
 ## Current performance
 
-Currently the performance of AngleSharp is quite satisfying. On an Intel i5 system with 4 GB of RAM we could gather the following statistics (from the official benchmark program).
+Currently the performance of AngleSharp is quite satisfying. On an Intel Core 2 Duo 2.4 GHz system with 6 GB of RAM we could gather the following statistics (from the official benchmark program).
 
-                               RUNNING TESTS (v0.6.0)
+                               RUNNING TESTS (v0.7.0)
     ============================================================================
                            AngleSharp           CsQuery        HTMLAgilityPack
     ----------------------------------------------------------------------------
-    amazon                    65ms               72ms               18ms
-    blogspot                   1ms                2ms                5ms
-    smashing                   5ms                2ms                1ms
-    youtube                   25ms               84ms               26ms
+    amazon                    12ms               26ms               25ms
+    blogspot                   2ms                4ms               10ms
+    smashing                   2ms                2ms                2ms
+    youtube                   64ms               65ms               44ms
     weibo                      0ms                0ms                0ms
-    en.wikipedia               9ms                7ms                4ms
-    w3                         2ms                4ms                3ms
-    yahoo                     12ms               21ms               30ms
-    google                     1ms                1ms                5ms
-    linkedin                   3ms                4ms                3ms
-    pinterest                  2ms                3ms                5ms
-    news.google               33ms               68ms               45ms
-    baidu                      0ms                0ms                1ms
-    codeproject                4ms               12ms                8ms
-    ebay                      13ms               31ms               11ms
-    msn                        7ms               14ms               10ms
-    nbc                        6ms               13ms               10ms
-    qq                        29ms               703ms              48ms
-    florian-rappl              0ms                1ms                0ms
-    stackoverflow             10ms               35ms               18ms
-    html5rocks                 0ms                1ms                1ms
-    live                       0ms                0ms                0ms
-    taobao                    18ms               21ms                6ms
-    huffingtonpost            16ms               29ms               19ms
-    wordpress                  0ms                1ms                0ms
-    myspace                    8ms               37ms               14ms
-    flickr                     6ms                8ms               17ms
-    godaddy                    5ms               13ms                8ms
-    reddit                     9ms               23ms               14ms
-    nytimes                    8ms               22ms               13ms
+    en.wikipedia               9ms               10ms                8ms
+    w3                         4ms                5ms                5ms
+    yahoo                     14ms               32ms               55ms
+    google                     2ms                3ms               10ms
+    linkedin                   4ms                6ms               10ms
+    pinterest                  3ms                2ms                9ms
+    news.google               46ms               74ms               64ms
+    baidu                      1ms                0ms                3ms
+    codeproject               10ms               12ms               10ms
+    ebay                      20ms               25ms               18ms
+    msn                       10ms               13ms               15ms
+    nbc                        9ms               14ms               13ms
+    qq                        38ms              1500ms              91ms
+    florian-rappl              1ms                1ms                1ms
+    stackoverflow             29ms               37ms               29ms
+    html5rocks                 1ms                1ms                1ms
+    live                       0ms                0ms                1ms
+    taobao                    14ms               47ms               12ms
+    huffingtonpost            22ms               24ms               25ms
+    wordpress                  1ms                1ms                1ms
+    myspace                   17ms               56ms               23ms
+    flickr                     7ms               16ms               30ms
+    godaddy                   10ms               12ms               11ms
+    reddit                    12ms               23ms               15ms
+    nytimes                   19ms               23ms               17ms
+    peacekeeper.futu...        2ms                1ms                2ms
+    pcmag                     16ms               30ms               29ms
+    sitepoint                  3ms                5ms                4ms
+    html5test                  1ms                1ms                2ms
+    spiegel                   24ms               29ms               29ms
+    tmall                      4ms                7ms                5ms
+    sohu                      36ms               137ms              78ms
+    vk                         1ms                1ms                5ms
+    wordpress                  1ms                1ms                1ms
+    bing                       2ms                2ms                8ms
+    tumblr                    13ms               26ms               42ms
+    ask                        6ms                5ms                9ms
+    mail.ru                   12ms               24ms               38ms
+    imdb                      11ms               11ms               10ms
+    kickass.to                 0ms                3ms                0ms
+    360.cn                     8ms               10ms               15ms
+    163                       68ms               109ms              122ms
+    aliexpress                18ms               18ms               18ms
+    netflix                    1ms                1ms                6ms
     ----------------------------------------------------------------------------
-    Fastest                    25                  0                  5
+    Fastest                    35                  7                  8
 
 This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative run has to consider lots of repeats and runs.
 
