@@ -38,14 +38,13 @@ The following example sets some values of the default `Configuration` implementa
 
 	var config = new Configuration
 	{
-		AllowRequests = false,
 		IsStyling = false,
 		IsScripting = false,
 		IsEmbedded = false,
-		Language = "de"
+		Culture = new CultureInfo("de-de")
 	};
 
-Some of these properties haven't been changed in the previous example. For instance the `AllowRequests` property is already set to `false` by default.
+Some of these properties haven't been changed in the previous example. For instance the `IsScripting` property is already set to `false` by default.
 
 Additionally we might create our own class that is more convinient and flexible than the default implementation. We could either extend the default implementation, or implement the interface.
 
@@ -76,6 +75,6 @@ Let's see an example of extending the default implementation:
 		}
 	}
 
-Implementing the interface is also possible, but of course much more work, since every property needs to be included again. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup.
+Implementing the interface is also possible, but requires of course more work, since every property or methods needs to be re-implemented. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup.
 
 The configuration has some useful extension methods. In general it is a good idea to offer extension methods for `IConfiguration` or `Configuration` (if adding or removing services is required). This enables an easy usage.
