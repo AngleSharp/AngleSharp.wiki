@@ -87,3 +87,69 @@ More information can be found at:
 * [W3C DOM3 events](http://www.w3.org/TR/DOM-Level-3-Events)
 * [W3C UIEvent extension](https://dvcs.w3.org/hg/d4e/raw-file/tip/source_respec.htm)
 
+### Rework core DOM algorithms
+
+The core DOM algorithms have been implemented using MDN and W3C documentation. Nevertheless, it has been obvious, that some of these inner workings do not work as expected in edge cases. Therefore the WHATWG documentation will be considered, as it provides more detailed information with more related information.
+
+As a side-effect the API will also be adapted partially. In the end this will not only be benifical from a standard compliance perspective, but also for users. Edge cases have to work not only within the HTML5 parser, but also during DOM interaction.
+
+*Status*: Implemented, some tests available.
+
+More information can be found at:
+* [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
+
+### Browsing context
+
+Right now AngleSharp tries to be purely focused on doing a great job in parsing HTML (and CSS), however, at a later stage one might want to build more on top of this library. Therefore (and to be fully W3C conform), the ability to register / create / open a real browsing context is required.
+
+A browsing context connects various parts. It contains a list with the (previous) documents and knows what document is currently viewed. It provides the `IWindowProxy` implementation, which forwards every call to the `IWindow` object of the currently active document.
+
+Currently the specification is evaluated and a proper interface is planned. AngleSharp provides a very simple default implementation, which basically just holds the configuration to use.
+
+*Status*: Minimal implementation provided. No tests yet.
+
+More information can be found at:
+* [W3C browsers spec.](http://www.w3.org/TR/2013/CR-html5-20130806/browsers.html#windows)
+* [WHAT about browsing](http://www.whatwg.org/specs/web-apps/current-work/multipage/browsers.html)
+
+### Reshape CSS API
+
+The HTML API has been completely reworked. Some of these principles have also been applied for CSS. Since there is nothing available in the official specification, it is hard to provide an API that does not conflict with the official one. Nevertheless, to make AngleSharp effective and useful for working with CSS, an object-oriented API is required.
+
+Using just strings is useful in JavaScript, but not in a language like C# (or F#, VB, ...). We require the compiler to check rules, detect errors and help us by telling the IDE what methods and properties are available. Therefore a non-standard object-oriented API has been implemented, which sits directly on top of the CSSOM that is being used.
+
+*Status*: Implemented, tests available.
+
+More information can be found at:
+* [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
+
+### WebIDL attributes
+
+The Interface Definition Language (IDL) is used for describing the interfaces accessible from languages such as JavaScript. AngleSharp implements the named interface and algorithms. However, the naming has been changed (sometimes more, sometimes less). In order to automate wrapper generation for, e.g., JavaScript engines, and documentation generators, AngleSharp provides a custom attribute called `DomNameAttribute`. This attribute decorates methods, properties, types and more. Finally one is able to get the `OfficialName` by querying the corresponding `Type` instance.
+
+There are more such attributes, which reveal more sophisticated properties of a member. An example would be if the method should actually be treated like an index getter or setter (or both). Maybe setting a property should be redirected to a property of the property. There are many specified actions, that are described in the official IDL language. Some of these are easy to deduce by using reflection, some might require the help of a custom attribute.
+
+This work package deals with finding important IDL constructs. Then a proper way of dealing with them (e.g., decoration with a custom attribute) has to be found. Finally the existing interfaces need to investigated / extended, depending on what has been decided in the second step.
+
+*Status*: Most important ones implemented, more to come upon request / requirement.
+
+* [W3C WebIDL](http://www.w3.org/TR/WebIDL/)
+
+### Complete the IDocument interface
+
+The central node of a document is certainly the `IDocument` object itself. It is the owner of every attached node (directly or indirectly) and it has the connection to the `IWindow` object and the `IBrowsingContext` (only accessible internally), which has the `IConfiguration` instance attached.
+
+Right now the `IDocument` interface is nearly complete and even includes some properties / methods that seem exotic at first. While some of these members do not contribute much (at least at the moment), others are certainly more interesting, especially in conjunction with scripting. One example is the `currentScript` property, which represents the currently executed `IHtmlScriptElement`.
+
+Also the command API is implemented and can be connected via an available extension. All in all, the `IDocument` interface and its implemention (`Document`) can be said to be completely finished.
+
+*Status*: Implemented, some tests available.
+
+More information can be found at:
+* [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
+* [MDN Document](https://developer.mozilla.org/en-US/docs/Web/API/document)
+* [W3C DOM2 (HTMLDocument), now merged into Document](http://www.w3.org/TR/DOM-Level-2-HTML/html.html#ID-26809268)
+* [PointerLock extension](https://dvcs.w3.org/hg/pointerlock/raw-file/default/index.html#extensions-to-the-document-interface)
+* [CSSOM extensions](http://dev.w3.org/csswg/cssom/#extensions-to-the-document-interface)
+* [W3C DOM3 (Document)](http://www.w3.org/TR/DOM-Level-3-Core/#i-Document)
+* [W3C DOM4 (Document)](http://www.w3.org/TR/2014/WD-dom-20140710/#interface-document)
