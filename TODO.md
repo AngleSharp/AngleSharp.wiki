@@ -4,7 +4,7 @@ The GitHub project management features are definitely nice, but they do not prov
 
 ### CSSOM view module
 
-Rendering might be one of the most interesting aspects of AngleSharp. AngleSharp won't cover rendering directly. Instead, it will be easy to hook up a custom rendering engine. A (sample) library will probably be provided, like with the AngleSharp.Scripting one, which serves as an example for including a JavaScript engine. One of the cornerstones of rendering is including the CSSOM view module, which specifies a lot of methods, interfaces and more. This will be crucial when connecting to a real device, such as a screen. Also fake devices, which might be used for analysis (see `AnalysisWindow`), profit from the CSSOM view module.
+Rendering might be one of the most interesting aspects of AngleSharp. AngleSharp won't cover rendering directly. Instead, it will be easy to hook up a custom rendering engine. A (sample) library will probably be provided, like with the AngleSharp.Scripting one, which serves as an example for including a JavaScript engine. One of the cornerstones of rendering is including the CSSOM view module, which specifies a lot of methods, interfaces and more. This will be crucial when connecting to a real device, such as a screen. Also fake devices, which might be used for analysis (see `Window`), profit from the CSSOM view module.
 
 Not all interfaces and methods have to be implemented / provided by the core AngleSharp library. Instead one of the main tasks in this work package is to determine a good hierachy, which provides both, flexibility and information, which can be used for many purposes.
 
@@ -24,18 +24,6 @@ More information can be found at:
 * [HTML Renderer project](https://github.com/ArthurHub/HTML-Renderer)
 * [MDN Visual Formatting](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Visual_formatting_model)
 
-### WebIDL attributes
-
-The Interface Definition Language (IDL) is used for describing the interfaces accessible from languages such as JavaScript. AngleSharp implements the named interface and algorithms. However, the naming has been changed (sometimes more, sometimes less). In order to automate wrapper generation for, e.g., JavaScript engines, and documentation generators, AngleSharp provides a custom attribute called `DomNameAttribute`. This attribute decorates methods, properties, types and more. Finally one is able to get the `OfficialName` by querying the corresponding `Type` instance.
-
-There are more such attributes, which reveal more sophisticated properties of a member. An example would be if the method should actually be treated like an index getter or setter (or both). Maybe setting a property should be redirected to a property of the property. There are many specified actions, that are described in the official IDL language. Some of these are easy to deduce by using reflection, some might require the help of a custom attribute.
-
-This work package deals with finding important IDL constructs. Then a proper way of dealing with them (e.g., decoration with a custom attribute) has to be found. Finally the existing interfaces need to investigated / extended, depending on what has been decided in the second step.
-
-*Status*: Most important ones included as attributes, more to come.
-
-* [W3C WebIDL](http://www.w3.org/TR/WebIDL/)
-
 ### Improve async parsing
 
 Asynchronous parsing is quite important. Even though standard (even large) processing may only take a few milliseconds, AngleSharp will also be used with sources that are (network) streams. There are two possible strategies: The first is to download everything before (asynchronous, and is an array of bytes), while the second is to continuously download data while processing the document. The latter has the advantage that even though the document may be long and the transfer may be broken at some point, at least parts of the document are already available.
@@ -49,27 +37,6 @@ The idea is to provide a real asynchronous method, i.e. a method that makes use 
 As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
 
 *Status*: Implementation seems to be sufficiently asynchronous, but further tests (e.g. is the chosen buffer-size large enough?) are still required.
-
-### Complete the IDocument interface
-
-The central node of a document is certainly the `IDocument` object itself. It is the owner of every attached node (directly or indirectly) and it has the connection to the `IWindow` object eventually. Currently it also has the `IConfiguration` instance attached, however, not visible from the outside (this may change in the future, but it will never be decorated with a `DomNameAttribute`).
-
-Right now the `IDocument` interface is missing some properties / methods that are included in the official specification. While some of these members do not contribute much (at least at the moment), others would certainly be interesting. One example is the `currentScript` attribute, which represents the currently executed `HTMLScriptElement`.
-
-Also the command API is not implemented, however, all the required interfaces are already integrated.
-
-All in all, the `IDocument` interface and its implemention (`Document`) need to be completely finished. It would also be nice if `Document` would be `internal`, however, further investigation in this matter is required, before a decision can be made.
-
-*Status*: In preparation for v0.7.
-
-More information can be found at:
-* [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
-* [MDN Document](https://developer.mozilla.org/en-US/docs/Web/API/document)
-* [W3C DOM2 (HTMLDocument), now merged into Document](http://www.w3.org/TR/DOM-Level-2-HTML/html.html#ID-26809268)
-* [PointerLock extension](https://dvcs.w3.org/hg/pointerlock/raw-file/default/index.html#extensions-to-the-document-interface)
-* [CSSOM extensions](http://dev.w3.org/csswg/cssom/#extensions-to-the-document-interface)
-* [W3C DOM3 (Document)](http://www.w3.org/TR/DOM-Level-3-Core/#i-Document)
-* [W3C DOM4 (Document)](http://www.w3.org/TR/2014/WD-dom-20140710/#interface-document)
 
 ### Define UI handling
 
@@ -99,30 +66,6 @@ More information can be found at:
 * [W3C DOM2 View](http://www.w3.org/TR/DOM-Level-2-Style/css.html#CSS-CSSview-getComputedStyle)
 * [W3C CSSOM getComputedStyle](http://dev.w3.org/csswg/cssom/#dom-window-getcomputedstyle)
 * [W3C CSSOM resolved values](http://dev.w3.org/csswg/cssom/#resolved-values)
-
-### Rework core DOM algorithms
-
-The core DOM algorithms have been implemented using MDN and W3C documentation. Nevertheless, it has been obvious, that some of these inner workings do not work as expected in edge cases. Therefore the WHATWG documentation will be considered, as it provides more detailed information with more related information.
-
-As a side-effect the API will also be adapted partially. In the end this will not only be benifical from a standard compliance perspective, but also for users. Edge cases have to work not only within the HTML5 parser, but also during DOM interaction.
-
-*Status*: The core algorithms have been implemented.
-
-More information can be found at:
-* [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
-
-### Reshape CSS API
-
-The HTML API has been completely reworked. Now that (nearly) everything is an interface, the API is much more obvious. Wrapping, extending or testing things is easier and offers less constraints than before.
-
-The same principles are being applied for CSS. However, before one would blindly provide an interface for every (CSS) property, we need to be sure, that the API of the property is suited. Currently there is nothing available in the official specification. Nevertheless, to make AngleSharp effective and useful for working with CSS, an object-oriented API is required.
-
-Using just strings is useful in JavaScript, but not in a language like C# (or F#, VB, ...). We want the compiler to check rules, detect errors and help us by telling the IDE what methods and properties are available. Therefore a non-standard object-oriented API has to be implemented. It will be quite similar to the current one, but easier to understand and more effective.
-
-*Status*: Started, will be ready for v0.7.
-
-More information can be found at:
-* [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
 
 ### Provide further extension points
 
@@ -159,20 +102,6 @@ It must be evaluated how much effort / code a XPath query engine (simple is enou
 More information can be found at:
 * [W3C XPathEvaluator IDL](http://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator)
 * [W3C XPath Specification](http://www.w3.org/TR/xpath/)
-
-### Browsing context
-
-Right now AngleSharp tries to be purely focused on doing a great job in parsing HTML (and CSS), however, at a later stage one might want to build more on top of this library. Therefore (and to be fully W3C conform), the ability to register / create / open a real browsing context is required.
-
-A browsing context connects various parts. It contains a list with the (previous) documents and knows what document is currently viewed. It provides the `IWindowProxy` implementation, which forwards every call to the `IWindow` object of the currently active document.
-
-Currently the specification is evaluated and a proper interface is planned. AngleSharp will not provide a default implementation, as this would be too application specific. The details, especially the relation between a browsing context and the configuration instance implementing `IConfiguration` has to be refined.
-
-*Status*: Planned for v0.7.
-
-More information can be found at:
-* [W3C browsers spec.](http://www.w3.org/TR/2013/CR-html5-20130806/browsers.html#windows)
-* [WHAT about browsing](http://www.whatwg.org/specs/web-apps/current-work/multipage/browsers.html)
 
 ### Include Touch events
 
@@ -237,3 +166,17 @@ So if one includes AngleSharp just to parse a few lines of HTML, or a single HTM
 In the end the idea is to give users only what they need, not more. If they want more, they can opt-in by getting more advanced NuGet packages, which work as extensions for the core library.
 
 *Status*: Continuous investigation. Shifted back to v0.9 / v1.0.
+
+### The picture element
+
+The picture element is the solution to responsive images and their problems. Images need to be adjusted for the pixel density and viewing device. The problem is, that the existing `HtmlImageElement` could only handle a single source. Now that changed due to the (not yet implemented) `srcset` and `sizes` attributes. The first one gives various sources along with their potential media queries. The latter is useful for setting the image size depending on the pixel density or width of the viewport.
+
+However, if we want a more fine-grained solution than provided by the new `img`-attributes, then we should look at the `picture`-element. The element has been implemented in the `HtmlPictureElement` class, however, nothing has yet been included. A solution that might work just fine is to port the polyfill to the element. That solution would be a great start and could then be adjusted, if necessary.
+
+*Status*: Element available, but without implementation.
+
+More information can be found at:
+* [Article about srcset and sizes](http://ericportis.com/posts/2014/srcset-sizes/)
+* [Polyfill for picture](https://github.com/scottjehl/picturefill/blob/master/src/picturefill.js)
+* [WHATWG about Embedded Content](https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content)
+* [W3C Embedded Content specification](http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#the-picture-element)
