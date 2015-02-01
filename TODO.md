@@ -2,46 +2,6 @@
 
 The GitHub project management features are definitely nice, but they do not provide enough space for discussion and an in-depth presentation of the upcoming features. This list is not ordered in any way (importance, time-to-release, ...) and should only be regarded as a collection of ideas and reminders.
 
-### Mutation records
-
-There are interfaces like `IMutationObserver`, `IMutationObserverInit` and `IMutationRecord` that need to be implemented. A skeleton implementation of these interfaces is already available in the *Foundation/Mutations* directory.
-
-These interfaces can act like generic notification listeners, that fire when something in the DOM changes. They would be also used internally by nodes, which may need to know when their content changes. As an example: The `HTMLStyleElement` needs to know when its content changes, since the new content has to be parsed and evaluated.
-
-*Status*: Implementation missing.
-
-More information can be found at:
-* [HTML5 Rocks Introduction](http://updates.html5rocks.com/2012/02/Detect-DOM-changes-with-Mutation-Observers)
-* [MDN Mutation Observer](https://developer.mozilla.org/en/docs/Web/API/MutationObserver)
-* [W3C DOM 4](http://www.w3.org/TR/2014/WD-dom-20140710/#mutation-observers)
-* [WHATWG DOM Standard](http://dom.spec.whatwg.org/#mutation-observers)
-
-### Provide various Uri implementations
-
-An URI parser has been included within AngleSharp. This parser is nearly finished, but its too tightly bound to `Location`, which is currently the only implementation of `ILocation`. This may have been a good way at first, but right now it seems to be too constraint.
-
-What is required is a really slim `Uri` like type. The one from .NET should only be used for external interfaces. The `Location` object must be live, i.e., it must be possible to attach handlers (internally), that fire when the content changes. This is necessary, as, e.g., a `Document` needs to know if a part of the Uri changed. If, for instance, the hash part (in Uri usually called fragment) changes, a `HashChanged` event has to be fired (from the `Document`). Otherwise, if any other part changed, the `Document` has to be reloaded.
-
-*Status*: Included, but events not handled at the moment.
-
-More information can be found at:
-* [W3C Location IDL](http://www.w3.org/TR/html5/browsers.html#the-location-interface)
-* [W3C URL Definition](http://www.w3.org/TR/url/)
-* [WHATWG URL Standard](http://url.spec.whatwg.org/)
-* [RFC3986 Specification](https://datatracker.ietf.org/doc/rfc3986/)
-
-### PseudoElement integration
-
-CSS provides several extensions to the DOM described in the HTML standard. One of these extensions is the integration of so-called pseudo elements. These elements do not really exist in the DOM, however, they can be queried and they are also part of the visual tree.
-
-A pseudo element is not like a real element, and it only implements a special interface IDL, which will be called `IPseudoElement` in AngleSharp. Most importantly this interface implies the implementation of the `IGetStyleUtils` interface. So, even though a pseudo element is not a real element, it has the most important properties, which are required for being part of the drawing process.
-
-*Status*: Completely missing.
-
-More information can be found at:
-* [W3C CSSOM PseudoElement](http://dev.w3.org/csswg/cssom/#pseudoelement)
-* [W3C CSS3 Selectors](http://www.w3.org/TR/css3-selectors/)
-
 ### CSSOM view module
 
 Rendering might be one of the most interesting aspects of AngleSharp. AngleSharp won't cover rendering directly. Instead, it will be easy to hook up a custom rendering engine. A (sample) library will probably be provided, like with the AngleSharp.Scripting one, which serves as an example for including a JavaScript engine. One of the cornerstones of rendering is including the CSSOM view module, which specifies a lot of methods, interfaces and more. This will be crucial when connecting to a real device, such as a screen. Also fake devices, which might be used for analysis (see `AnalysisWindow`), profit from the CSSOM view module.
@@ -90,23 +50,6 @@ As an important hint here: Any `await` call should be only used with `ConfigureA
 
 *Status*: Implementation seems to be sufficiently asynchronous, but further tests (e.g. is the chosen buffer-size large enough?) are still required.
 
-### Extend IWindow interface
-
-Central for any interaction with the DOM (at least from the perspective of a (JavaScript) developer) is the (root) context object, usually a `Window` object. AngleSharp uses the `IWindow` interface as IDL for such objects. Right now the class `AnalysisWindow`  is the only implementation. Its purpose is to be used for in-depth DOM analysis under certain different settings (device-type, resolution, geometry, ...).
-
-The main idea is that the configuration may be extended to support create a proper instance of an `IWindow` instance. This instance is then used by an `IDocument` realization. Therefore custom implementations should be normal, and not complicated.
-
-Nevertheless, right now the interface is lacking a lot of methods / properties that can be found in the official IDL. These have to be added (in a consistent way). Also it might be useful to have a default implementation, which is maybe called `Window`. Such an implementation could be used to drastically reduce the required afford for a custom implementation.
-
-*Status*: In preparation for v0.7.
-
-More information can be found at:
-* [W3C Window Module v1](http://www.w3.org/TR/Window/)
-* [MDN Window](https://developer.mozilla.org/en-US/docs/Web/API/Window)
-* [CSS View Model](http://www.w3.org/TR/cssom-view/)
-* [WHATWG DOM Standard](http://www.whatwg.org/specs/web-apps/current-work/#the-window-object)
-* [Selection extension](https://dvcs.w3.org/hg/editing/raw-file/tip/editing.html#dom-document-getselection)
-
 ### Complete the IDocument interface
 
 The central node of a document is certainly the `IDocument` object itself. It is the owner of every attached node (directly or indirectly) and it has the connection to the `IWindow` object eventually. Currently it also has the `IConfiguration` instance attached, however, not visible from the outside (this may change in the future, but it will never be decorated with a `DomNameAttribute`).
@@ -127,40 +70,6 @@ More information can be found at:
 * [CSSOM extensions](http://dev.w3.org/csswg/cssom/#extensions-to-the-document-interface)
 * [W3C DOM3 (Document)](http://www.w3.org/TR/DOM-Level-3-Core/#i-Document)
 * [W3C DOM4 (Document)](http://www.w3.org/TR/2014/WD-dom-20140710/#interface-document)
-
-### Event handling
-
-The ability to add or remove event listeners, along with the `dispatch` function have been included. What is missing, is the transformation of all .NET event handlers to their explicit form.
-
-Consider the following example:
-
-    public event EventListener Aborted;
-
-This is an implicit event handler. The C# compiler will create a backing delegate field, which will be initialized to `null`. The add += and remove parts -= will be used when these operators are applied on the `Aborted` field.
-
-A transformation would now result in the following code:
-
-    public event EventListener Aborted
-    {
-        add { AddEventListener(EventNames.Abort, value); }
-        remove { RemoveEventListener(EventNames.Abort, value); }
-    }
-
-Here the backing field is no longer generated. We explicitely define the add and remove methods, which will just call the `AddEventListener` / `RemoveEventListener` methods. The name of the event can be found at the MDN event reference. Usually it is the official DOM name, e.g., *onabort*, without the *on*-prefix.
-
-This will be added to the `EventNames` class as a readonly static field:
-
-    public static readonly String Abort = "abort";
-
-In the end this will save a lot of unnecessary pointers within a DOM object, which should be benificial for the performance.
-
-*Status*: Finished, not all event arguments included.
-
-More information can be found at:
-* [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
-* [MDN event reference](https://developer.mozilla.org/en-US/docs/Web/Events)
-* [W3C DOM3 events](http://www.w3.org/TR/DOM-Level-3-Events)
-* [W3C UIEvent extension](https://dvcs.w3.org/hg/d4e/raw-file/tip/source_respec.htm)
 
 ### Define UI handling
 
