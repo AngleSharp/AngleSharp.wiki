@@ -40,5 +40,7 @@ If you still need some arguments for using AngleSharp (over similar libraries) t
 * AngleSharp gives you a decoupled API that is easy to use
 * AngleSharp is free of dependencies to other libraries
 * AngleSharp can be used in cross-platform solutions
+* AngleSharp can validate and submit forms
+* AngleSharp is very easy to extend and customize
 
 There are tons of other arguments. With the provided configuration abilities, and the given extensibility, AngleSharp can be used in various scenarios.
