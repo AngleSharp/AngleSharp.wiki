@@ -2,11 +2,21 @@
 
 ### Version 0.8.0 (in preparation)
 
+- Major encoding improvements
 - DOM ranges are (weakly) connected and updated
 - Mutation callbacks are now included
 - Implemented parsing keyframe selectors
 - CSS document (rule) functions are checked
+- CSS value model finished
 - `HTMLObjectElement` can be serviced
+- All CSS4 selectors included (excluding `||`)
+- Small pseudo element integration
+- More services e.g. spellcheck available
+- Media features and CSS properties extended
+- HTML5 constraint form validation finished
+- All HTML5 input types are supported
+- Changed `DOM` namespace to `Dom` to fix naming
+- Finished `Url` implementation according to spec.
 
 ### Version 0.7.0
 
