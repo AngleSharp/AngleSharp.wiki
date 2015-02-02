@@ -180,3 +180,18 @@ More information can be found at:
 * [Polyfill for picture](https://github.com/scottjehl/picturefill/blob/master/src/picturefill.js)
 * [WHATWG about Embedded Content](https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content)
 * [W3C Embedded Content specification](http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#the-picture-element)
+
+### Loading resources
+
+There is more to loading resources than meets the eye. Right now AngleSharp implements very rudimentary algorithms of fetching any external data. This will change in the future.
+
+This change will align with more extensions (and probably constraints) for the `IBrowsingContext`. The browsing context is also from a security point of view crucial. Here the basic flags are set to determine what rights the underlying APIs may have. Another direct implication is to do the correct unloading of the document. This is not yet implemented.
+
+*Status*: Simple implementations available, more sophisticated ones required. The sandboxing parsing is already implemented.
+
+More information can be found at:
+* [Browser context names for initial rights](http://www.w3.org/TR/html5/browsers.html#unit-of-related-similar-origin-browsing-contexts)
+* [The role of the top browsing context](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#top-level-browsing-context)
+* [Unload a document](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#unload-a-document)
+* [Navigate to a webpage](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#navigate)
+* [Sandboxing](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#sandboxing)
