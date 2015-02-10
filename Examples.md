@@ -6,6 +6,7 @@ This is a (growing) list of examples for every-day usage of AngleSharp.
 
 Of course AngleSharp can handle well-defined documents very well. But what about a document that seems ill-defined, however, is in fact well-defined. The following document works, has no errors at all and is also used in production by Google. The serialized output of the document generation can be compared with the serialization done by browsers such as IE, Chrome or Firefox.
 
+```C#
     var source = @"
     <!DOCTYPE html>
     <html lang=en>
@@ -24,6 +25,7 @@ Of course AngleSharp can handle well-defined documents very well. But what about
 
     //Serialize it back to the console
     Console.WriteLine(doc.DocumentElement.OuterHtml);
+```
 
 So we define some source code, call the `Html` method of the `DocumentBuilder` helper and serialize the DOM back to a string again. Finally we output this string in the console.
 
@@ -31,6 +33,7 @@ So we define some source code, call the `Html` method of the `DocumentBuilder` h
 
 AngleSharp constructs a DOM according to the official HTML5 specification. This also means that the resulting model is fully interactive and could be used for simple manipulation. The following example creates a document and changes the tree structure by inserting another paragraph element with some text.
 
+```C#
     static void FirstExample() 
     {
         var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
@@ -48,6 +51,7 @@ AngleSharp constructs a DOM according to the official HTML5 specification. This 
         Console.WriteLine("Serializing the document again:");
         Console.WriteLine(document.DocumentElement.OuterHtml);
     }
+```
 
 Here we use the `DocumentBuilder` to invoke the `HtmlParser` with the given source code. The parser will create a new `IDocument` instance, populate it by parsing the source and return the document. We can then query the document (or just iterate through the document nodes). In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
 
@@ -55,6 +59,7 @@ Here we use the `DocumentBuilder` to invoke the `HtmlParser` with the given sour
 
 AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` for the `NodeList` class. This allows us to use LINQ in combination with some already given DOM capabilities like the `QuerySelectorAll` method.
 
+```C#
     static void UsingLinq()
     {
         var document = DocumentBuilder.Html("<ul><li>First item<li>Second item<li class='blue'>Third item!<li class='blue red'>Last item!</ul>");
@@ -79,13 +84,16 @@ AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` fo
         foreach (var item in blueListItemsLinq)
             Console.WriteLine(item.Text());
     }
+```
 
 Since the `All` property of an `HTMLDocument` returns all `Element` nodes that are contained in a document, we can use it very efficiently with LINQ. On the other hand the `QuerySelectorAll` also returns (same as `All`) an `HTMLCollection` object. Hence this can be filtered with LINQ as well! Additionally this list is already filtered.
 
 It is also possible to get the same as `All` with a selector - the special asterisk `*` selector:
 
+```C#
         //Same as document.All
         var blueListItemsLinq = document.QuerySelectorAll("*").Where(m => m.TagName == "li" && m.ClassList.Contains("blue"));
+```
 
 Is this exactly the same? Actually no - `All` returns a so called _live_ DOM list, i.e. if we save the object somewhere we will always have access to the latest DOM changes.
 
@@ -95,6 +103,7 @@ Additionally we have the `QuerySelector` method. This one is quite close to LINQ
 
 Let's see some sample code:
 
+```C#
     static void SingleElements()
     {
         var document = DocumentBuilder.Html("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>");
@@ -114,6 +123,7 @@ Let's see some sample code:
         Console.WriteLine(emphasize.OuterHtml);  //<em> bold <u>and</u> italic </em>
         Console.WriteLine(emphasize.TextContent);// bold and italic 
     }
+```
 
 The output commands try to demonstrate the differences between several ways of getting back strings from nodes. In fact the DOM property `OuterHTML` uses the `ToHtml()` version to generate the HTML code. The other variants are all different. While `ToText()` is just a helper to strip text (and omit unwanted text contents like in `<script>` tags), the other two variants behave like the official W3C specified properties, leaving everything as it is.
 
@@ -125,6 +135,7 @@ The sample starts by creating a customized version based on the pre-defined `Con
 
 Here is the full sample code.
 
+```C#
     static void SimpleScriptingSample()
     {
         //We require a custom configuration
@@ -151,6 +162,7 @@ Here is the full sample code.
         //Modified HTML will be output
         Console.WriteLine(document.DocumentElement.OuterHtml);
     }
+```
 
 This code just parses the given HTML code, encounters the provided JavaScript and executes it. The JavaScript will manipulate the document at the given point, changing the title of the document and appending some more HTML to parse. In the end we will see, that the printed (serialized) HTML is different to the original one.
 
@@ -160,6 +172,7 @@ Using JavaScript with AngleSharp is no problem. In the current state we can also
 
 The following example code performs DOM queries, creates new elements and removes existing ones.
 
+```C#
     static void ExtendedScriptingSample()
     {
         //We require a custom configuration
@@ -212,6 +225,7 @@ The following example code performs DOM queries, creates new elements and remove
         //HTML will have changed completely (e.g., no more script element)
         Console.WriteLine(document.DocumentElement.OuterHtml);
     }
+```
 
 In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting` project shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
 
@@ -223,6 +237,7 @@ The sample document of this example consists of a single script, that calls the 
 
 The listener is called once the document is fully loaded. This happens after executing the provided JavaScript, hence we should see this event at the end. We also registered another event listener, which will be invoked once the custom event **hello** is dispatched.
 
+```C#
     public static void EventScriptingExample()
     {
         //We require a custom configuration
@@ -269,5 +284,6 @@ The listener is called once the document is fully loaded. This happens after exe
         e.Init("hello", false, false);
         document.Dispatch(e);
     }
+```
 
 We also register an event listener for this custom event in C#. Here we have intelli-sense and all other comfortable tools. After initiating the event via the official API we will recognize output from both - JavaScript and C# - registered event listeners.
