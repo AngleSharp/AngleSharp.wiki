@@ -22,27 +22,29 @@ You can also use the graphical Library Package Manager ("Manage NuGet Packages f
 
 In the most simple case you have already a document source and want it to be parsed. This could look like the following:
 
-    using System;
-    using AngleSharp;
-    
-    class MyClass {
-        static void Main() {
-            var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
-            //Do something with document like the following
+```c#
+using System;
+using AngleSharp;
 
-            Console.WriteLine("Serializing the (original) document:");
-            Console.WriteLine(document.DocumentElement.OuterHtml);
+class MyClass {
+    static void Main() {
+        var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
+        //Do something with document like the following
 
-            var p = document.CreateElement("p");
-            p.TextContent = "This is another paragraph.";
+        Console.WriteLine("Serializing the (original) document:");
+        Console.WriteLine(document.DocumentElement.OuterHtml);
 
-            Console.WriteLine("Inserting another element in the body ...");
-            document.Body.AppendChild(p);
+        var p = document.CreateElement("p");
+        p.TextContent = "This is another paragraph.";
 
-            Console.WriteLine("Serializing the document again:");
-            Console.WriteLine(document.DocumentElement.OuterHtml);
-        }
+        Console.WriteLine("Inserting another element in the body ...");
+        document.Body.AppendChild(p);
+
+        Console.WriteLine("Serializing the document again:");
+        Console.WriteLine(document.DocumentElement.OuterHtml);
     }
+}
+```
 
 Of course one could go further and perform a lot more DOM manipulations.
 
@@ -64,11 +66,15 @@ There are some restrictions to the DOM:
 
 This means that one cannot write code like (note: the `HTMLParagraphElement` element is internal, anyway - it is the (default) implementation of the `IHtmlParagraphElement` interface),
 
-    var paragraph = new HTMLParagraphElement();
+```c#
+var paragraph = new HTMLParagraphElement();
+```
 
 as this is also not possible in e.g. JavaScript. What one requires is an instance of the `IDocument` interface. If we assume that this instance is called `document` we can now write
 
-    var paragraph = document.CreateElement("p");
+```c#
+var paragraph = document.CreateElement("p");
+```
 
 which creates the paragraph (&lt;p&gt;) element and assigns the given document as the owner of the node. As in the JavaScript / DOM world, we did not append the paragraph anywhere in the document.
 
@@ -76,13 +82,15 @@ On the other side those restrictions result in all constructors being marked as 
 
 The advantage of scripting languages such as JavaScript is that even though `CreateElement` only returns an `IElement`, one is able to access even specialized properties and methods of, e.g., `IHtmlElement`, if available. In static typed languages (such as C#) we require casts. One way out would be to use `dynamic`, or handy extension methods such as
 
-    var paragraph = document.CreateElement<IHtmlParagraphElement>();
+```c#
+var paragraph = document.CreateElement<IHtmlParagraphElement>();
+```
 
 This works and directly returns an object of type `IHtmlParagraphElement`. No cast needed and one (dubious) string allocation saved. The extension method is placed in the namespace `AngleSharp`.
 
 ## Beyond the DOM
 
-AngleSharp provides several properties and methods that are not accessible via the standardized DOM properties and methods. To distinguish between standardized and extended a simple attribute class called `DomNameAttribute` has been added. The attribute is applied in those cases, where the decorated class / event / method or property is also specified in the official W3C standard. Additionally the official name is set, since AngleSharp follows the PascalCase convention, while the DOM follows the camcelCase convention.
+AngleSharp provides several properties and methods that are not accessible via the standardized DOM properties and methods. To distinguish between standardized and extended a simple attribute class called `DomNameAttribute` has been added. The attribute is applied in those cases, where the decorated class / event / method or property is also specified in the official W3C standard. Additionally the official name is set, since AngleSharp follows the PascalCase convention, while the DOM follows the camelCase convention.
 
 AngleSharp also provides objects that are not listed at all in the official W3C specification. Sometimes those classes are specializations of W3C defined objects (e.g. `MathElement` is derived from `Element`, however, while `Element` is also specified in the official specification, `MathElement` is not), or just part of the AngleSharp eco-system.
 
@@ -92,11 +100,13 @@ If no configuration is provided, AngleSharp will use a default configuration. Th
 
 Finally AngleSharp also brings some very helpful extension methods that try to be similar for what jQuery offers in JavaScript. Using the namespace `AngleSharp` one can access methods like `Html`, `Css`, `Attr` or `Text`. These methods operate on a given `IEnumerable<IElement>` like an existing `IHtmlCollection`. The purpose is quite simple: To easily modify the given DOM.
 
-    //Generate HTML DOM for the following source code
-    var document = DocumentBuilder.Html("<ul><li>First element<li>Second element<li>third<li class=bla>Last");
-    //Get all li elements and set the test attribute to the value test
-    var elements = document.QuerySelectorAll("li").Attr("test", "test");
-    //elements still contains all li elements
+```c#
+//Generate HTML DOM for the following source code
+var document = DocumentBuilder.Html("<ul><li>First element<li>Second element<li>third<li class=bla>Last");
+//Get all li elements and set the test attribute to the value test
+var elements = document.QuerySelectorAll("li").Attr("test", "test");
+//elements still contains all li elements
+```
 
 It should be noted that applying `Text` or `Html` will have consequences for the DOM. For example if we apply it to a list of several elements, where some elements of the list contain other elements of the same list, the resulting list will still contain all those elements, however, the document will not.
 
