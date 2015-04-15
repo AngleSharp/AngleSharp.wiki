@@ -1,6 +1,8 @@
 ## Change log
 
-### Version 0.8.0 (in preparation)
+### Version 0.8.0
+
+Released on Monday, February 02 2015.
 
 - Major encoding improvements
 - DOM ranges are (weakly) connected and updated
@@ -20,6 +22,8 @@
 
 ### Version 0.7.0
 
+Released on Saturday, November 08 2014.
+
 - Native (callback based) async parsing
 - Interfaces for resource loading defined
 - Browsing context available / creation possible
@@ -30,6 +34,8 @@
 
 ### Version 0.6.1
 
+Released on Thursday, August 21 2014.
+
 - Minor bug fixes
 - DOM Events
 - Configuration improved
@@ -39,6 +45,8 @@
 - Scripting and styling interfaces
 
 ### Version 0.6.0
+
+Released on Sunday, July 27 2014.
 
 - Refactored DOM model
 - Window implementation
@@ -54,6 +62,8 @@
 
 ### Version 0.5.1
 
+Released on Tuesday, May 27 2014.
+
 - Finished CSS properties
 - CSS parser update
 - Media rules implemented
@@ -62,6 +72,8 @@
 - Extended DocumentBuilder
 
 ### Version 0.5.0
+
+Released on Monday, April 21 2014.
 
 - Support for Legacy version of AngleSharp
 - Updated styling
@@ -75,12 +87,16 @@
 
 ### Version 0.4.0
 
+Released on Thursday, November 21 2013.
+
 - DTD parsing improved
 - Rewritten CSS parser
 - More methods and DOM completeness
 - XML validation
 
 ### Version 0.3.7
+
+Released on Wednesday, September 11 2013.
 
 - Namespaces fully included
 - Doctype improved
@@ -90,6 +106,8 @@
 - CSS functions added
 
 ### Version 0.3.6
+
+Released on Tuesday, September 03 2013.
 
 - Performance improvements
 - Fixed CSS selector
@@ -101,6 +119,8 @@
 
 ### Version 0.3.5
 
+Released on Thursday, August 29 2013.
+
 - Finished template implementation
 - MathML and SVG elements
 - More annotations
@@ -109,12 +129,16 @@
 
 ### Version 0.3.4
 
+Released on Monday, August 26 2013.
+
 - More DOM properties
 - Hyper reference normalization
 - Introduced template element
 - Polish API
 
 ### Version 0.3.3
+
+Released on Wednesday, August 21 2013.
 
 - Fixed double escaped script content
 - DOM extensions
@@ -123,12 +147,16 @@
 
 ### Version 0.3.2
 
+Released on Sunday, August 18 2013.
+
 - Fixed parser bugs
 - Improved entity retrieval
 - Extended CDATA parsing
 - Improved fragment parsing
 
 ### Version 0.3.1
+
+Released on Wednesday, August 14 2013.
 
 - Improved character parsing
 - Cleanup
@@ -137,6 +165,8 @@
 
 ### Version 0.3.0
 
+Released on Thursday, July 18 2013.
+
 - Included XmlParser
 - DTD parsing
 - Added IOC container
@@ -144,12 +174,16 @@
 
 ### Version 0.2.9
 
+Released on Wednesday, July 10 2013.
+
 - Fixed GetElementsByName
 - Improved GetElementsByTagName
 - Converted to PCL project
 - Updated Children property
 
 ### Version 0.2.8
+
+Released on Wednesday, July 03 2013.
 
 - Binding capabilities
 - CSS parser update
@@ -159,11 +193,15 @@
 
 ### Version 0.2.7
 
+Released on Wednesday, June 26 2013.
+
 - Updated CSS serialization
 - Intermediate objects
 - More DOM attributes
 
 ### Version 0.2.6
+
+Released on Wednesday, June 19 2013.
 
 - Improved API
 - QuerySelector implementation
@@ -171,30 +209,42 @@
 
 ### Version 0.2.5
 
+Released on Tuesday, June 18 2013.
+
 - HTML element re-ordering
 - Extended documentation
 - HtmlColor structure
 
 ### Version 0.2.4
 
+Released on Sunday, June 16 2013.
+
 - Faster CSS parser
 - Initial CSS parser release
 
 ### Version 0.2.3
+
+Released on Wednesday, June 12 2013.
 
 - StyleSheet integration
 - Ignore unknown CSS rules
 
 ### Version 0.2.2
 
+Released on Sunday, June 09 2013.
+
 - Updated documentation
 - Fixed parsing bug
 
 ### Version 0.2.1
 
+Released on Sunday, June 09 2013.
+
 - XML documentation
 - Merged DocumentBuilder and NodeBuilder
 
 ### Version 0.2.0
+
+Released on Wednesday, June 05 2013.
 
 - Initial release
