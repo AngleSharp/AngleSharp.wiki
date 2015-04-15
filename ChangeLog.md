@@ -1,5 +1,31 @@
 ## Change log
 
+### Version 0.8.2
+
+Released on Wednesday, April 15 2015.
+
+- `DocumentBuilder` declared obsolete
+- Fixed bugs in DOM methods
+- Added `ToHtml()` overloads with custom formatters
+- Changed CSS value model
+- Fixed BOM in form submits
+- Changed case of tags to mimick browsers
+- Improved url encoded form submission
+- Improved CSS shorthand properties
+- Fixed `Origin` of `Url`
+- Improved loading customization
+- Included `IEventAggregator` for events
+- Fixed several smaller bugs
+
+### Version 0.8.1
+
+Released on Tuesday, February 10 2015.
+
+- `IsInvalid` of `Url` corrected
+- Included .NET 4 version in the NuGet package
+- Included Silverlight version in the NuGet package
+- Fixed a few smaller bugs
+
 ### Version 0.8.0
 
 Released on Monday, February 02 2015.
