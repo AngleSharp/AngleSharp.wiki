@@ -1,5 +1,14 @@
 ## Change log
 
+### Version 0.8.3
+
+(in preparation)
+
+- `PrettyMarkupFormatter` for readable output
+- Add some missing `ConfigureAwait(false)` calls
+- Included virtual response callback for the context
+- Add `IHtmlDocument` for completeness
+
 ### Version 0.8.2
 
 Released on Wednesday, April 15 2015.
