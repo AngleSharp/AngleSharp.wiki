@@ -8,6 +8,7 @@
 - Add some missing `ConfigureAwait(false)` calls
 - Included virtual response callback for the context
 - Add `IHtmlDocument` for completeness
+- Reintegrated `XmlParser` (only non-validating)
 
 ### Version 0.8.2
 
