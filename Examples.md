@@ -21,13 +21,13 @@ var source = @"
   <p>The requested URL <code>/error</code> was not found on this server.  <ins>That’s all we know.</ins>";
 
 //Just get the DOM representation
-var doc = DocumentBuilder.Html(source);
+var doc = new HtmlParser(source).Parse();
 
 //Serialize it back to the console
 Console.WriteLine(doc.DocumentElement.OuterHtml);
 ```
 
-So we define some source code, call the `Html` method of the `DocumentBuilder` helper and serialize the DOM back to a string again. Finally we output this string in the console.
+So we define some source code, call the `Parse` method of a new `HtmlParser` instance handling the source code and serialize the DOM back to a string again. Finally we output this string in the console.
 
 ### Simple document manipulation
 
@@ -36,7 +36,7 @@ AngleSharp constructs a DOM according to the official HTML5 specification. This 
 ```C#
 static void FirstExample() 
 {
-    var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
+    var document = new HtmlParser("<h1>Some example source</h1><p>This is a paragraph element").Parse();
     //Do something with document like the following
 
     Console.WriteLine("Serializing the (original) document:");
@@ -53,7 +53,7 @@ static void FirstExample()
 }
 ```
 
-Here we use the `DocumentBuilder` to invoke the `HtmlParser` with the given source code. The parser will create a new `IDocument` instance, populate it by parsing the source and return the document. We can then query the document (or just iterate through the document nodes). In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
+Here we use the `HtmlParser` with the given source code. The parser will create a new `IHtmlDocument` instance, populate it by parsing the source and return the document. We can then query the document (or just iterate through the document nodes). In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
 
 ### Getting certain elements
 
@@ -62,10 +62,10 @@ AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` fo
 ```C#
 static void UsingLinq()
 {
-    var document = DocumentBuilder.Html("<ul><li>First item<li>Second item<li class='blue'>Third item!<li class='blue red'>Last item!</ul>");
+    var document = new HtmlParser("<ul><li>First item<li>Second item<li class='blue'>Third item!<li class='blue red'>Last item!</ul>").Parse();
 
     //Do something with LINQ
-    var blueListItemsLinq = document.All.Where(m => m.TagName == "li" && m.ClassList.Contains("blue"));
+    var blueListItemsLinq = document.All.Where(m => m.LocalName == "li" && m.ClassList.Contains("blue"));
 
     //Or directly with CSS selectors
     var blueListItemsSelector = document.QuerySelectorAll("li.blue");
@@ -86,13 +86,13 @@ static void UsingLinq()
 }
 ```
 
-Since the `All` property of an `HTMLDocument` returns all `Element` nodes that are contained in a document, we can use it very efficiently with LINQ. On the other hand the `QuerySelectorAll` also returns (same as `All`) an `HTMLCollection` object. Hence this can be filtered with LINQ as well! Additionally this list is already filtered.
+Since the `All` property of an `IDocument` returns all `IElement` nodes that are contained in a document, we can use it very efficiently with LINQ. On the other hand the `QuerySelectorAll` also returns (same as `All`) an `IHtmlCollection` object. Hence this can be filtered with LINQ as well! Additionally this list is already filtered.
 
 It is also possible to get the same as `All` with a selector - the special asterisk `*` selector:
 
 ```C#
     //Same as document.All
-    var blueListItemsLinq = document.QuerySelectorAll("*").Where(m => m.TagName == "li" && m.ClassList.Contains("blue"));
+    var blueListItemsLinq = document.QuerySelectorAll("*").Where(m => m.LocalName == "li" && m.ClassList.Contains("blue"));
 ```
 
 Is this exactly the same? Actually no - `All` returns a so called _live_ DOM list, i.e. if we save the object somewhere we will always have access to the latest DOM changes.
@@ -125,7 +125,7 @@ static void SingleElements()
 }
 ```
 
-The output commands try to demonstrate the differences between several ways of getting back strings from nodes. In fact the DOM property `OuterHTML` uses the `ToHtml()` version to generate the HTML code. The other variants are all different. While `ToText()` is just a helper to strip text (and omit unwanted text contents like in `<script>` tags), the other two variants behave like the official W3C specified properties, leaving everything as it is.
+The output commands try to demonstrate the differences between several ways of getting back strings from nodes. In fact the DOM property `OuterHtml` uses the `ToHtml()` version to generate the HTML code. The other variants are all different. While `ToText()` is just a helper to strip text (and omit unwanted text contents like in `<script>` tags), the other two variants behave like the official W3C specified properties, leaving everything as it is.
 
 ### Connecting JavaScript evaluation
 
@@ -139,13 +139,7 @@ Here is the full sample code.
 static void SimpleScriptingSample()
 {
     //We require a custom configuration
-    var config = new Configuration();
-
-    //Including a script engine
-    config.Register(new JavaScriptEngine());
-
-    //And enabling scripting
-    config.IsScripting = true;
+    var config = new Configuration().WithJavaScript();
 
     //This is our sample source, we will set the title and write on the document
     var source = @"<!doctype html>
@@ -157,7 +151,7 @@ static void SimpleScriptingSample()
         document.write('<span class=greeting>Hello World!</span>');
         </script>
         </body>";
-    var document = DocumentBuilder.Html(source, config);
+    var document = new HtmlParser(source, config).Parse();
 
     //Modified HTML will be output
     Console.WriteLine(document.DocumentElement.OuterHtml);
@@ -175,15 +169,8 @@ The following example code performs DOM queries, creates new elements and remove
 ```C#
 static void ExtendedScriptingSample()
 {
-    //We require a custom configuration
-    var config = new Configuration();
-
-    //Including a script engine
-    config.Register(new JavaScriptEngine());
-
-    //And enabling scripting + styling (should be enabled anyway)
-    config.IsScripting = true;
-    config.IsStyling = true;
+    //We require a custom configuration with JavaScript and CSS
+    var config = new Configuration().WithJavaScript().WithCss();
 
     //This is our sample source, we will do some DOM manipulation
     var source = @"<!doctype html>
@@ -220,14 +207,14 @@ static void ExtendedScriptingSample()
         })();
         </script>
         </body>";
-    var document = DocumentBuilder.Html(source, config);
+    var document = new HtmlParser(source, config).Parse();
 
     //HTML will have changed completely (e.g., no more script element)
     Console.WriteLine(document.DocumentElement.OuterHtml);
 }
 ```
 
-In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting` project shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
+In principle other JavaScript engines can be added as well. Of course manually wrapping the objects would give a superior performance compared to the automatic version that is based on reflection. Nevertheless the `AngleSharp.Scripting.JavaScript` library (available on NuGet) shows the possibilities and the basics of binding an existing JavaScript engine to AngleSharp.
 
 ### Events in JavaScript and C&#35;
 
@@ -241,14 +228,7 @@ The listener is called once the document is fully loaded. This happens after exe
 public static void EventScriptingExample()
 {
     //We require a custom configuration
-    var config = new Configuration();
-
-    //Including a script engine
-    config.Register(new JavaScriptEngine());
-
-    //And enabling scripting + styling (should be enabled anyway)
-    config.IsScripting = true;
-    config.IsStyling = true;
+    var config = new Configuration().WithJavaScript();
 
     //This is our sample source, we will trigger the load event
     var source = @"<!doctype html>
@@ -269,7 +249,7 @@ public static void EventScriptingExample()
         console.log('After setting the handler!');
         </script>
         </body>";
-    var document = DocumentBuilder.Html(source, config);
+    var document = new HtmlParser(source, config).Parse();
 
     //HTML should be output in the end
     Console.WriteLine(document.DocumentElement.OuterHtml);

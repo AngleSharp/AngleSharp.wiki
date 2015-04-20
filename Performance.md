@@ -7,7 +7,7 @@ AngleSharp has been written with performance in mind. Actually the priority is:
 1. Standard conformance
 2. Performance
 3. Helpers / extensions
-4. Something no one cares about ;)
+4. Tooling
 
 Even though there are still optimizations possible (since everything had to be working first, i.e. standard conformance has been considered), the performance is promising. Parsers in established web browsers (usually written in C/C++) will still have a faster execution time, but for a completely managed process the whole parsing / DOM creation procedure is very fast.
 
@@ -40,7 +40,8 @@ To proof this point a small test program has been written. The following code sn
     static Int64 TestAngle(String source)
     {
         var sw = Stopwatch.StartNew();
-        DocumentBuilder.Html(source);
+        var parser = new HtmlParser(source);
+        parser.Parse();
         sw.Stop();
         return sw.ElapsedMilliseconds;
     }
@@ -78,64 +79,69 @@ This is also the reason for excluding Majestic from the performance comparison. 
 
 ## Current performance
 
-Currently the performance of AngleSharp is quite satisfying. On an Intel Core 2 Duo 2.4 GHz system with 6 GB of RAM we could gather the following statistics (from the official benchmark program).
+Currently the performance of AngleSharp is quite satisfying. On an Intel Core i5 4570 with 3.2 GHz system with 16 GB of RAM we could gather the following statistics (from the official benchmark program).
 
-                               RUNNING TESTS (v0.7.0)
+                               RUNNING TESTS (v0.8.2)
     ============================================================================
                            AngleSharp           CsQuery        HTMLAgilityPack
     ----------------------------------------------------------------------------
-    amazon                    12ms               26ms               25ms
-    blogspot                   2ms                4ms               10ms
-    smashing                   2ms                2ms                2ms
-    youtube                   64ms               65ms               44ms
+    amazon                     2ms                7ms                0ms
+    blogspot                   1ms                4ms                4ms
+    smashing                   1ms                0ms                1ms
+    youtube                    9ms               15ms               10ms
     weibo                      0ms                0ms                0ms
-    en.wikipedia               9ms               10ms                8ms
-    w3                         4ms                5ms                5ms
-    yahoo                     14ms               32ms               55ms
-    google                     2ms                3ms               10ms
-    linkedin                   4ms                6ms               10ms
-    pinterest                  3ms                2ms                9ms
-    news.google               46ms               74ms               64ms
-    baidu                      1ms                0ms                3ms
-    codeproject               10ms               12ms               10ms
-    ebay                      20ms               25ms               18ms
-    msn                       10ms               13ms               15ms
-    nbc                        9ms               14ms               13ms
-    qq                        38ms              1500ms              91ms
-    florian-rappl              1ms                1ms                1ms
-    stackoverflow             29ms               37ms               29ms
-    html5rocks                 1ms                1ms                1ms
-    live                       0ms                0ms                1ms
-    taobao                    14ms               47ms               12ms
-    huffingtonpost            22ms               24ms               25ms
-    wordpress                  1ms                1ms                1ms
-    myspace                   17ms               56ms               23ms
-    flickr                     7ms               16ms               30ms
-    godaddy                   10ms               12ms               11ms
-    reddit                    12ms               23ms               15ms
-    nytimes                   19ms               23ms               17ms
-    peacekeeper.futu...        2ms                1ms                2ms
-    pcmag                     16ms               30ms               29ms
-    sitepoint                  3ms                5ms                4ms
-    html5test                  1ms                1ms                2ms
-    spiegel                   24ms               29ms               29ms
-    tmall                      4ms                7ms                5ms
-    sohu                      36ms               137ms              78ms
-    vk                         1ms                1ms                5ms
-    wordpress                  1ms                1ms                1ms
-    bing                       2ms                2ms                8ms
-    tumblr                    13ms               26ms               42ms
-    ask                        6ms                5ms                9ms
-    mail.ru                   12ms               24ms               38ms
-    imdb                      11ms               11ms               10ms
-    kickass.to                 0ms                3ms                0ms
-    360.cn                     8ms               10ms               15ms
-    163                       68ms               109ms              122ms
-    aliexpress                18ms               18ms               18ms
-    netflix                    1ms                1ms                6ms
+    en.wikipedia               2ms                3ms                3ms
+    w3                         2ms                2ms                2ms
+    yahoo                      7ms               37ms               25ms
+    google                     2ms                4ms                8ms
+    linkedin                   2ms                2ms                2ms
+    pinterest                  1ms                1ms                5ms
+    news.google               28ms               33ms               38ms
+    baidu                      1ms                1ms                6ms
+    codeproject                3ms                3ms                3ms
+    ebay                       7ms                8ms                8ms
+    msn                       13ms               15ms               15ms
+    nbc                        3ms                3ms                7ms
+    qq                        17ms               924ms              52ms
+    florian-rappl              0ms                0ms                0ms
+    stackoverflow             15ms               13ms               10ms
+    html5rocks                 0ms                0ms                0ms
+    live                       0ms                0ms                0ms
+    taobao                     5ms               16ms                5ms
+    huffingtonpost             7ms                8ms                9ms
+    wordpress                  0ms                0ms                0ms
+    myspace                   15ms               31ms               15ms
+    flickr                     3ms                7ms               12ms
+    godaddy                    4ms                5ms                7ms
+    reddit                     5ms                8ms                6ms
+    nytimes                   11ms               11ms               11ms
+    peacekeeper.futu...        0ms                0ms                1ms
+    pcmag                      7ms                9ms               18ms
+    sitepoint                  1ms                2ms                2ms
+    html5test                  0ms                0ms                1ms
+    spiegel                   14ms               11ms               11ms
+    tmall                      2ms                2ms                2ms
+    sohu                      15ms               46ms               46ms
+    vk                         2ms                0ms                1ms
+    wordpress                  0ms                0ms                0ms
+    bing                       1ms                1ms                4ms
+    tumblr                     2ms                2ms                3ms
+    ask                        0ms                0ms                1ms
+    mail.ru                    5ms               10ms               24ms
+    imdb                       4ms                3ms                5ms
+    kickass.to                 0ms                0ms                0ms
+    360.cn                     3ms                3ms                6ms
+    163                       31ms               44ms               63ms
+    neobux                     0ms                4ms                0ms
+    aliexpress                 7ms                6ms                7ms
+    netflix                    3ms                2ms                7ms
     ----------------------------------------------------------------------------
-    Fastest                    35                  7                  8
+    Total                     286ms             1329ms              488ms
+    ----------------------------------------------------------------------------
+    Fastest                    24                 21                  5
+    ----------------------------------------------------------------------------
+    Slowest                     8                 15                 27
 
-This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative run has to consider lots of repeats and runs.
+This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative examination has to consider lots of repeats and runs.
 
 At the moment the performance of AngleSharp seems to be better than HAP and about equal to CsQuery.

@@ -21,6 +21,12 @@ Additionally a little bit of background information and some example can be foun
 * [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)
 * [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)
 
+If you want to get a feeling how AngleSharp can be extended, or used in general, then the following repositories of the *AngleSharp* organization may be interesting to you:
+
+* [AngleSharp Organization](https://github.com/AngleSharp)
+* [More Demos and Examples](https://github.com/AngleSharp/AngleSharp.Samples)
+* [Code of AngleSharp.Scripting](https://github.com/AngleSharp/AngleSharp.Scripting)
+
 A (surely not complete) list of apps written with the help of AngleSharp (feel free to contact us for being named here)
 
 * [One Love](http://apps.microsoft.com/windows/en-us/app/one-love/d2018361-ab62-4c5c-b5e9-a2a30e9691ab/m/ROW)

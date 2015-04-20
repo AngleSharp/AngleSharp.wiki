@@ -28,7 +28,7 @@ using AngleSharp;
 
 class MyClass {
     static void Main() {
-        var document = DocumentBuilder.Html("<h1>Some example source</h1><p>This is a paragraph element");
+        var document = new HtmlParser("<h1>Some example source</h1><p>This is a paragraph element").Parse();
         //Do something with document like the following
 
         Console.WriteLine("Serializing the (original) document:");
@@ -48,11 +48,11 @@ class MyClass {
 
 Of course one could go further and perform a lot more DOM manipulations.
 
-So what is the `DocumentBuilder`? This is a class that enables us to trigger all the required steps to create a document, parse some source and generate the DOM. HTML is quite relaxed about possible errors. There is nothing like exceptions, just some error messages (that could be received) that could be treated like warnings.
+So what is the `HtmlParser`? This is a class that represents the main HTML5 parser component. It creates an instance of an `IHtmlDocument`, which carries the parsed DOM. Since HTML is quite relaxed about possible errors, there is nothing like exceptions. We only might get some error messages. These messages can be received via a special interface and should be treated like warnings.
 
 ## The DOM
 
-The idea behind AngleSharp is to provide state-of-the-art parsers (for CSS, HTML and related objects, such as URLs), which generate the same DOM as a browser would do. The same DOM means that the same API is used as known from JavaScript / from current browsers. This API is standardized and well-known among web developers. Also the liveliness of DOM interaction is then not only restricted to JavaScript, or browser hosting scenarios. AngleSharp will make it possible to basically bring the core of a modern browser to your code.
+The idea behind AngleSharp is to provide state-of-the-art parsers (for CSS, HTML and related objects, such as URLs), which generate the same DOM as a modern browser would do. The same DOM means that the same API is used as known from JavaScript / from current browsers. This API is standardized and well-known among web developers. Also the liveliness of DOM interaction is then not only restricted to JavaScript, or browser hosting scenarios. AngleSharp will make it possible to basically bring the core of a modern browser to your code.
 
 The whole DOM has been transported to a logical class structure. A part of this structure could be resolved as the following picture shows. Note that the picture shows an older DOM model. The current version of AngleSharp implements the latest DOM model, which is slightly different. Nevertheless, the picture is still useful to get the right idea.
 
@@ -60,11 +60,11 @@ The whole DOM has been transported to a logical class structure. A part of this 
 
 There are some restrictions to the DOM:
 
-- One cannot just create elements in general - there are nearly always factories in the `IDocument` instance
+- One cannot just create elements in general - there are nearly always factories in the `IDocument` instance or specialization such as the `IHtmlDocument`
 - Inheritance of known elements is not possible
 - Modifications of the DOM have to follow the given paths
 
-This means that one cannot write code like (note: the `HTMLParagraphElement` element is internal, anyway - it is the (default) implementation of the `IHtmlParagraphElement` interface),
+This means that one cannot write code like (note: the `HtmlParagraphElement` element is internal, anyway - it is the (default) implementation of the `IHtmlParagraphElement` interface),
 
 ```c#
 var paragraph = new HTMLParagraphElement();
@@ -94,7 +94,7 @@ AngleSharp provides several properties and methods that are not accessible via t
 
 AngleSharp also provides objects that are not listed at all in the official W3C specification. Sometimes those classes are specializations of W3C defined objects (e.g. `MathElement` is derived from `Element`, however, while `Element` is also specified in the official specification, `MathElement` is not), or just part of the AngleSharp eco-system.
 
-An example would be the already used class `DocumentBuilder`. It has some static methods, which can be used to construct CSS or HTML documents from scratch. Additionally the interface `IConfiguration` can be used to configure the behavior of AngleSharp. It is possible to derive from a sample implementation called `Configuration`, to use the sample implementation directly (e.g. `new Configuration()`) or to start by implementing your own configuration via `IConfiguration`.
+The interface `IConfiguration` can be used to configure the behavior of AngleSharp. It is possible to derive from a sample implementation called `Configuration`, to use the sample implementation directly (e.g. `new Configuration()`) or to start by implementing our own configuration via `IConfiguration`.
 
 If no configuration is provided, AngleSharp will use a default configuration. The default configuration can also be set, removing any configuration transportation requirements at all.
 
@@ -102,7 +102,7 @@ Finally AngleSharp also brings some very helpful extension methods that try to b
 
 ```c#
 //Generate HTML DOM for the following source code
-var document = DocumentBuilder.Html("<ul><li>First element<li>Second element<li>third<li class=bla>Last");
+var document = new HtmlParser("<ul><li>First element<li>Second element<li>third<li class=bla>Last").Parse();
 //Get all li elements and set the test attribute to the value test
 var elements = document.QuerySelectorAll("li").Attr("test", "test");
 //elements still contains all li elements

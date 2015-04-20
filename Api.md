@@ -30,50 +30,20 @@ The API of the interfaces / DOM objects has been changed in such a way, that it 
 
 The `IConfiguration` is the main interface for extending AngleSharp. If we do not care, we do not have to supply AngleSharp with an instance of `IConfiguration` for parsing documents or URLs. In that scenario a default configuration will be considered.
 
-This default configuration can be chosen by calling the method `SetDefault` on the `Configuration` class. We only need to pass in an instance of the custom configuration to use as the default configuration. The `Configuration` class is the default implementation of the `IConfiguration` interface.
+This default configuration can be chosen by calling the method `SetDefault` on the `Configuration` class. We only need to pass in an instance of the custom configuration to use as the default configuration. The `Configuration` class is the default implementation of the `IConfiguration` interface. The default implementation is usually a good starting point for providing custom configurations. Either by setting the values of an instance, or by deriving from the class and overriding methods.
 
-The default implementation is usually a good starting point for providing custom configurations. Either by setting the values of an instance, or by deriving from the class and overriding methods.
+The role of an `IConfiguration` object is to provide an enumeration of services (all implementing the `IService` interface) to use, an `IEventAggregator`, if any, and to specify the culture to use. While the services extend the DOM beyond a mostly static version, the event aggregator makes receiving notifications from the DOM possible. The culture is important in parsing and interpretation of the DOM.
 
 The following example sets some values of the default `Configuration` implementation:
 
 	var config = new Configuration
 	{
-		IsStyling = false,
-		IsScripting = false,
-		IsEmbedded = false,
 		Culture = new CultureInfo("de-de")
 	};
 
-Some of these properties haven't been changed in the previous example. For instance the `IsScripting` property is already set to `false` by default.
+If no `Culture` is specified, the culture from the currently active thread will be taken.
 
 Additionally we might create our own class that is more convinient and flexible than the default implementation. We could either extend the default implementation, or implement the interface.
-
-Let's see an example of extending the default implementation:
-
-	class MyConfiguration : Configuration
-	{
-		List<ParseErrorEventArgs> _errors = new List<ParseErrorEventArgs>();
-
-		// Provides Access to the occurred errors.
-		public IEnumerable<ParseErrorEventArgs> Errors
-		{
-			get { return _errors; }
-		}
-
-		public override IRequester GetRequester()
-		{
-			// Return e.g., our own HttpClient wrapper here
-			return new MyHttpClient();
-		}
-
-		public override void ReportError(ParseErrorEventArgs e)
-		{
-			// Prints the error in the Debug console
-			base.ReportError(e);
-			// Adds the eror to the list of errors
-			_errors.Add(e);
-		}
-	}
 
 Implementing the interface is also possible, but requires of course more work, since every property or methods needs to be re-implemented. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup.
 
