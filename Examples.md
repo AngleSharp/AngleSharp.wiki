@@ -139,7 +139,7 @@ Here is the full sample code.
 static void SimpleScriptingSample()
 {
     //We require a custom configuration
-    var config = new Configuration().WithJavaScript();
+    var config = Configuration.Default.WithJavaScript();
 
     //This is our sample source, we will set the title and write on the document
     var source = @"<!doctype html>
@@ -170,7 +170,7 @@ The following example code performs DOM queries, creates new elements and remove
 static void ExtendedScriptingSample()
 {
     //We require a custom configuration with JavaScript and CSS
-    var config = new Configuration().WithJavaScript().WithCss();
+    var config = Configuration.Default.WithJavaScript().WithCss();
 
     //This is our sample source, we will do some DOM manipulation
     var source = @"<!doctype html>
@@ -228,7 +228,7 @@ The listener is called once the document is fully loaded. This happens after exe
 public static void EventScriptingExample()
 {
     //We require a custom configuration
-    var config = new Configuration().WithJavaScript();
+    var config = Configuration.Default.WithJavaScript();
 
     //This is our sample source, we will trigger the load event
     var source = @"<!doctype html>
