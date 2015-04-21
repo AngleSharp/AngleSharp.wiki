@@ -2,13 +2,16 @@
 
 ### Version 0.8.3
 
-(in preparation)
+Released on Wednesday, April 22 2015.
 
 - `PrettyMarkupFormatter` for readable output
 - Add some missing `ConfigureAwait(false)` calls
 - Included virtual response callback for the context
 - Add `IHtmlDocument` for completeness
 - Reintegrated `XmlParser` (only non-validating)
+- Changed `Configuration` to be immutable
+- All `IConfiguration` extensions return new object
+- Fixed smaller issues
 
 ### Version 0.8.2
 
