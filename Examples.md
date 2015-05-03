@@ -106,7 +106,7 @@ Let's see some sample code:
 ```C#
 static void SingleElements()
 {
-    var document = DocumentBuilder.Html("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>");
+    var document = new HtmlParser("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>").Parse();
     var emphasize = document.QuerySelector("em");
 
     Console.WriteLine("Difference between several ways of getting text:");
