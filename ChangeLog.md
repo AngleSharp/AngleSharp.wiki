@@ -1,5 +1,19 @@
 ## Change log
 
+### Version 0.8.4
+
+Released on Wednesday, June 2 2015.
+
+- Added ability to wait for outstanding requests
+- Fixed missing dashes in hostnames
+- Changed CSS parser / tokenizer interaction
+- Reworked CSS value model
+- Extended `IMarkupFormatter` to serialize attributes
+- Included encoding service
+- Fixed `BrowsingContext` content from string loading
+- Improved HTML parser performance
+- Allow unknown properties in the CSSOM
+
 ### Version 0.8.3
 
 Released on Wednesday, April 22 2015.
