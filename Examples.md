@@ -113,14 +113,14 @@ static void SingleElements()
     Console.WriteLine();
     Console.WriteLine("Only from C# / AngleSharp:");
     Console.WriteLine();
-    Console.WriteLine(emphasize.ToHtml());   //<em> bold <u>and</u> italic </em>
-    Console.WriteLine(emphasize.Text());   //boldanditalic
+    Console.WriteLine(emphasize.ToHtml());   // <em> bold <u>and</u> italic </em>
+    Console.WriteLine(emphasize.Text());     // bold and italic
 
     Console.WriteLine();
     Console.WriteLine("From the DOM:");
     Console.WriteLine();
     Console.WriteLine(emphasize.InnerHtml);  // bold <u>and</u> italic
-    Console.WriteLine(emphasize.OuterHtml);  //<em> bold <u>and</u> italic </em>
+    Console.WriteLine(emphasize.OuterHtml);  // <em> bold <u>and</u> italic </em>
     Console.WriteLine(emphasize.TextContent);// bold and italic 
 }
 ```
