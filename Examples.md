@@ -68,7 +68,7 @@ static void UsingLinq()
     var blueListItemsLinq = document.All.Where(m => m.LocalName == "li" && m.ClassList.Contains("blue"));
 
     //Or directly with CSS selectors
-    var blueListItemsSelector = document.QuerySelectorAll("li.blue");
+    var blueListItemsCssSelector = document.QuerySelectorAll("li.blue");
 
     Console.WriteLine("Comparing both ways ...");
 
@@ -81,7 +81,7 @@ static void UsingLinq()
     Console.WriteLine();
     Console.WriteLine("CSS:");
 
-    foreach (var item in blueListItemsLinq)
+    foreach (var item in blueListItemsCssSelector)
         Console.WriteLine(item.Text());
 }
 ```
