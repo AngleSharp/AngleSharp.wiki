@@ -1,8 +1,20 @@
 ## Change log
 
+### Version 0.8.5
+
+Released on Wednesday, June 17 2015.
+
+- Fixed CSS property parsing
+- Implemented new CSS value converters
+- Fixed some cookie issues
+- Made `Configuration.Default` available
+- Changed some namespace assignments (e.g., `ScriptOptions`)
+- Fixed `HtmlLinkElement` issue
+- Fixed CSS twisted comment issue
+
 ### Version 0.8.4
 
-Released on Wednesday, June 2 2015.
+Released on Wednesday, June 3 2015.
 
 - Added ability to wait for outstanding requests
 - Fixed missing dashes in hostnames
