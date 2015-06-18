@@ -28,7 +28,8 @@ AngleSharp itself does not have dependencies, however, the tests are dependent o
 
 ### Development Workflow
 
-1. If no issue already exists for the work you'll be doing, create one to document the problem(s) being solved and self-assign. Otherwise please let us know that you are working on the problem and give regular status updates (e.g. "still in progress", "no time anymore", "practically done", "pull request issued")
+1. If no issue already exists for the work you'll be doing, create one to document the problem(s) being solved and self-assign.
+2. Otherwise please let us know that you are working on the problem. Regular status updates (e.g. "still in progress", "no time anymore", "practically done", "pull request issued") are highly welcome.
 2. Create a new branch—please don't work in your `master` branch directly. We recommend naming the branch to match the issue being addressed (`issue-777`).
 3. Add failing tests for the change you want to make. Tests are crucial and should be taken from W3C (or other specification).
 4. Fix stuff. Always go from edge case to edge case.
