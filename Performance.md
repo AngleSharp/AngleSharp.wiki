@@ -57,7 +57,7 @@ To proof this point a small test program has been written. The following code sn
 
 This program then calls the `Test` method with the source code of several webpages. All of them are quite important / used very often and some of them are quite big. The biggest is definitely the official W3C syntax specification. 
 
-The following image shows the outcome of running this test.
+The following image shows the outcome of running this test. (caution: Outdated versions of *all* included parser; just for illustration)
 
 ![Comparison AngleSharp HtmlAgilityPack](http://www.florian-rappl.de/img/0/comparison_as_hap_csq.png)
 
@@ -67,9 +67,11 @@ The only entry where HAP excels is "GoogleNews". This is, however, a false impre
 
 ## Comparison with CsQuery / validator.nu HTML parser
 
-The CsQuery project aims to be a C# port of jQuery. To parse HTML a port of the validator.nu HTML5 engine has been selected. The validity of the resulting DOM should therefore on an equal level as AngleSharp, however, since it is a port it will not use some features of C#, and will probably have some overhead. The above image also includes the performance measurement for the HTML parser.
+The CsQuery project aims to be a C# port of jQuery. To parse HTML a port of the validator.nu HTML5 engine has been selected. The validity of the resulting DOM should therefore on roughly the same level as AngleSharp, however, missing important elements such as `template` or `main`. The above image also includes the performance measurement for the HTML parser.
 
-The parsing performance is definitely worse than AngleSharp. AngleSharp has been measured in an early stage (v0.7.0), i.e. it is likely that the performance of AngleSharp will increase even further. While the CsQuery project is ambitious and contains some interesting ideas and features, AngleSharp tries to solve the problem from the other side - follow the standards first and add nice features on top afterwards. The past has shown that implementing fancy features or a non-standard, but better, API first, will lead to problems later on.
+The parsing performance is mixed compared to AngleSharp. AngleSharp has been measured in an early stage (v0.8.6), i.e. it is likely that the performance of AngleSharp will increase even further. While the CsQuery project is ambitious and contains some interesting ideas and features, AngleSharp tries to solve the problem from the other side - follow the standards first and add nice features on top afterwards. The past has shown that implementing fancy features or a non-standard, but better, API first, will lead to problems later on.
+
+In general there are areas where AngleSharp is performing better, and other pages where the validator.nu parser is faster. In most cases the winner does not really matter (cases such as 2ms vs 3ms).
 
 ## Comparison with other solutions
 
@@ -81,66 +83,67 @@ This is also the reason for excluding Majestic from the performance comparison. 
 
 Currently the performance of AngleSharp is quite satisfying. On an Intel Core i5 4570 with 3.2 GHz system with 16 GB of RAM we could gather the following statistics (from the official benchmark program).
 
-                               RUNNING TESTS (v0.8.2)
+                               RUNNING TESTS (v0.8.6)
     ============================================================================
                            AngleSharp           CsQuery        HTMLAgilityPack
     ----------------------------------------------------------------------------
-    amazon                     2ms                7ms                0ms
-    blogspot                   1ms                4ms                4ms
-    smashing                   1ms                0ms                1ms
-    youtube                    9ms               15ms               10ms
+    amazon                     1ms                7ms                0ms
+    blogspot                   2ms                1ms                5ms
+    smashing                   1ms                1ms                1ms
+    youtube                   12ms               13ms               10ms
     weibo                      0ms                0ms                0ms
-    en.wikipedia               2ms                3ms                3ms
-    w3                         2ms                2ms                2ms
-    yahoo                      7ms               37ms               25ms
-    google                     2ms                4ms                8ms
-    linkedin                   2ms                2ms                2ms
-    pinterest                  1ms                1ms                5ms
-    news.google               28ms               33ms               38ms
+    yahoo                      9ms               35ms               21ms
+    google                     2ms                2ms                8ms
+    linkedin                   3ms                2ms                2ms
+    pinterest                  2ms                1ms                5ms
+    news.google               32ms               33ms               38ms
     baidu                      1ms                1ms                6ms
-    codeproject                3ms                3ms                3ms
-    ebay                       7ms                8ms                8ms
-    msn                       13ms               15ms               15ms
-    nbc                        3ms                3ms                7ms
-    qq                        17ms               924ms              52ms
-    florian-rappl              0ms                0ms                0ms
-    stackoverflow             15ms               13ms               10ms
-    html5rocks                 0ms                0ms                0ms
+    codeproject                4ms                3ms                3ms
+    ebay                       8ms                8ms                7ms
+    msn                       17ms               16ms               14ms
+    nbc                        4ms                4ms                7ms
+    qq                        19ms              1068ms              48ms
+    florian-rappl              1ms                0ms                0ms
+    stackoverflow             15ms               14ms               12ms
+    html5rocks                 1ms                0ms                0ms
     live                       0ms                0ms                0ms
-    taobao                     5ms               16ms                5ms
-    huffingtonpost             7ms                8ms                9ms
-    wordpress                  0ms                0ms                0ms
-    myspace                   15ms               31ms               15ms
-    flickr                     3ms                7ms               12ms
-    godaddy                    4ms                5ms                7ms
-    reddit                     5ms                8ms                6ms
-    nytimes                   11ms               11ms               11ms
-    peacekeeper.futu...        0ms                0ms                1ms
-    pcmag                      7ms                9ms               18ms
-    sitepoint                  1ms                2ms                2ms
+    taobao                    13ms               14ms                7ms
+    huffingtonpost            11ms                8ms                9ms
+    wordpress                  1ms                0ms                0ms
+    myspace                   21ms               27ms               15ms
+    flickr                     3ms                5ms               14ms
+    godaddy                    6ms                4ms                6ms
+    reddit                     7ms                8ms                6ms
+    nytimes                   15ms               10ms               11ms
+    peacekeeper.futu...        1ms                0ms                1ms
+    pcmag                      9ms               10ms               14ms
+    sitepoint                  2ms                2ms                2ms
     html5test                  0ms                0ms                1ms
-    spiegel                   14ms               11ms               11ms
+    spiegel                   18ms               12ms               11ms
     tmall                      2ms                2ms                2ms
-    sohu                      15ms               46ms               46ms
-    vk                         2ms                0ms                1ms
-    wordpress                  0ms                0ms                0ms
+    sohu                      18ms               44ms               36ms
+    vk                         1ms                0ms                1ms
+    wordpress                  1ms                0ms                0ms
     bing                       1ms                1ms                4ms
     tumblr                     2ms                2ms                3ms
     ask                        0ms                0ms                1ms
-    mail.ru                    5ms               10ms               24ms
-    imdb                       4ms                3ms                5ms
+    mail.ru                    7ms                9ms               15ms
+    imdb                       6ms                5ms                5ms
     kickass.to                 0ms                0ms                0ms
-    360.cn                     3ms                3ms                6ms
-    163                       31ms               44ms               63ms
-    neobux                     0ms                4ms                0ms
-    aliexpress                 7ms                6ms                7ms
+    360.cn                     4ms                3ms                8ms
+    163                       39ms               45ms               53ms
+    neobux                     1ms                1ms                1ms
+    aliexpress                10ms                8ms                7ms
     netflix                    3ms                2ms                7ms
+    w3                        951ms              566ms             1047ms
+    en.wikipedia              49ms               25ms               36ms
     ----------------------------------------------------------------------------
-    Total                     286ms             1329ms              488ms
+    Total                    1358ms             2047ms             1535ms
     ----------------------------------------------------------------------------
-    Fastest                    24                 21                  5
+    Fastest                    12                 26                 12
     ----------------------------------------------------------------------------
-    Slowest                     8                 15                 27
+    Slowest                    16                 11                 23
+    ----------------------------------------------------------------------------
 
 This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative examination has to consider lots of repeats and runs.
 
