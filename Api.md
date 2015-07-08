@@ -1,19 +1,6 @@
 ## AngleSharp API
 
-AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can just go forward and use the `DocumentBuilder` located in the `AngleSharp` namespace. This namespace also contains some types with extension methods and a `Url` class that strictly follows the algorithms described in the WHATWG specification.
-
-The `AngleSharp.Css` namespace contains a set of types used in the CSSOM, particularly with declarations:
-
-* `Angle` to represent angular values
-* `Color` to represent color (ARGB) values
-* `Frequency` to represent frequencies
-* `Length` to represent length values
-* `Number` to represent numbers in the CSSOM
-* `Percent` to wrap percentage numbers
-* `Priority` to give priority for CSS selectors
-* `Resolution` to represent resolution values
-* `Time` to represent time (spans)
-* `TransformMatrix` to store tranformation information
+AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can always just use the various parsers, such as the `HtmlParser` or the `CssParser`. In most cases (parsing and using webpages) we recommend the `BrowsingContext` located in the `AngleSharp` namespace. This namespace also contains some types with extension methods and a `Url` class that strictly follows the algorithms described in the WHATWG specification.
 
 The `AngleSharp.Attributes` namespace also features the attributes being used to decorate the interfaces (and enumerations and delegates). Here we have:
 
@@ -49,3 +36,20 @@ Please note that the `Configuration` is immutable by default and all extension m
 Additionally we might create our own class that is more convinient and flexible than the immutable implementation. We could either extend the default implementation, or implement the interface. Note, however, that the extension methods should actually make working with the `IConfiguration` pretty easy and straight forward.
 
 Implementing the interface is also possible, but requires of course more work, since every property or methods needs to be re-implemented. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup. In general there should be only few reasons to implement `IConfiguration` ourselves.
+
+### Future thoughts
+
+The `AngleSharp.Css.Values` namespace contains a set of types used in the CSSOM, such as:
+
+* `Angle` to represent angular values
+* `Color` to represent color (ARGB) values
+* `Frequency` to represent frequencies
+* `Length` to represent length values
+* `Number` to represent numbers in the CSSOM
+* `Percent` to wrap percentage numbers
+* `Priority` to give priority for CSS selectors
+* `Resolution` to represent resolution values
+* `Time` to represent time (spans)
+* `TransformMatrix` to store tranformation information
+
+The CSSOM is quite rich and is not fully available right now. The CSSOM will probably be partially cut out of the core library and integrated to another library.
