@@ -1,5 +1,20 @@
 ## Change log
 
+### Version 0.8.6
+
+Released on Wednesday, July 8 2015.
+
+- Owner's are now weakly referenced
+- The CSS parser supports unknown parsing
+- Fixed several bugs in the CSS parser
+- Fixed some smaller issues
+- The `AngleSharp.Linq` namespace is now `AngleSharp.Extensions`
+- Improved decoding algorithms
+- `PrettyStyleFormatter` for readable CSS output
+- `IStyleFormatter` with default `CssStyleFormatter` implementation
+- `DocumentRequest` static helpers (for `GET` and `POST`)
+- Default `ICookieService` implementation offered
+
 ### Version 0.8.5
 
 Released on Wednesday, June 17 2015.
