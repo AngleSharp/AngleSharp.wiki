@@ -28,7 +28,12 @@ using AngleSharp;
 
 class MyClass {
     static void Main() {
-        var document = new HtmlParser("<h1>Some example source</h1><p>This is a paragraph element").Parse();
+        //Create a (re-usable) parser front-end
+        var parser = new HtmlParser();
+        //Source to be pared
+        var source = "<h1>Some example source</h1><p>This is a paragraph element";
+        //Parse source to document
+        var document = parser.Parse(source);
         //Do something with document like the following
 
         Console.WriteLine("Serializing the (original) document:");
@@ -48,7 +53,7 @@ class MyClass {
 
 Of course one could go further and perform a lot more DOM manipulations.
 
-So what is the `HtmlParser`? This is a class that represents the main HTML5 parser component. It creates an instance of an `IHtmlDocument`, which carries the parsed DOM. Since HTML is quite relaxed about possible errors, there is nothing like exceptions. We only might get some error messages. These messages can be received via a special interface and should be treated like warnings.
+So what is the `HtmlParser`? This is a class that represents the HTML5 parser front-end. It has methods to create an instance of `IHtmlDocument`, which carries the parsed DOM. Since HTML is quite relaxed about possible errors, there is nothing like exceptions. We only might get some error messages. These messages can be received via a special interface and should be treated like warnings.
 
 ## The DOM
 
@@ -86,7 +91,7 @@ The advantage of scripting languages such as JavaScript is that even though `Cre
 var paragraph = document.CreateElement<IHtmlParagraphElement>();
 ```
 
-This works and directly returns an object of type `IHtmlParagraphElement`. No cast needed and one (dubious) string allocation saved. The extension method is placed in the namespace `AngleSharp`.
+This works and directly returns an object of type `IHtmlParagraphElement`. No cast needed and one (dubious) string allocation saved. The extension method is placed in the namespace `AngleSharp.Extensions`, like all other important DOM extensions.
 
 ## Beyond the DOM
 
@@ -101,8 +106,9 @@ If no configuration is provided, AngleSharp will use a default configuration. Th
 Finally AngleSharp also brings some very helpful extension methods that try to be similar for what jQuery offers in JavaScript. Using the namespace `AngleSharp` one can access methods like `Html`, `Css`, `Attr` or `Text`. These methods operate on a given `IEnumerable<IElement>` like an existing `IHtmlCollection`. The purpose is quite simple: To easily modify the given DOM.
 
 ```c#
+var parser = new HtmlParser();
 //Generate HTML DOM for the following source code
-var document = new HtmlParser("<ul><li>First element<li>Second element<li>third<li class=bla>Last").Parse();
+var document = parser.Parse("<ul><li>First element<li>Second element<li>third<li class=bla>Last");
 //Get all li elements and set the test attribute to the value test
 var elements = document.QuerySelectorAll("li").Attr("test", "test");
 //elements still contains all li elements
