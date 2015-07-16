@@ -20,14 +20,16 @@ var source = @"
   <p><b>404.</b> <ins>That’s an error.</ins>
   <p>The requested URL <code>/error</code> was not found on this server.  <ins>That’s all we know.</ins>";
 
+// Create a new parser front-end (can be re-used)
+var parser = new HtmlParser();
 //Just get the DOM representation
-var doc = new HtmlParser(source).Parse();
+var document = parser.Parse(source);
 
 //Serialize it back to the console
-Console.WriteLine(doc.DocumentElement.OuterHtml);
+Console.WriteLine(document.DocumentElement.OuterHtml);
 ```
 
-So we define some source code, call the `Parse` method of a new `HtmlParser` instance handling the source code and serialize the DOM back to a string again. Finally we output this string in the console.
+So we define some source code, call the `Parse` method of a an `HtmlParser` instance. The `Parse` method uses the provided source code to construct the DOM. Afterwards we serialize the DOM back to a string. Finally we output this string in the console.
 
 ### Simple document manipulation
 
@@ -36,7 +38,8 @@ AngleSharp constructs a DOM according to the official HTML5 specification. This 
 ```C#
 static void FirstExample() 
 {
-    var document = new HtmlParser("<h1>Some example source</h1><p>This is a paragraph element").Parse();
+    var parser = new HtmlParser();
+    var document = parser.Parse("<h1>Some example source</h1><p>This is a paragraph element");
     //Do something with document like the following
 
     Console.WriteLine("Serializing the (original) document:");
@@ -53,7 +56,7 @@ static void FirstExample()
 }
 ```
 
-Here we use the `HtmlParser` with the given source code. The parser will create a new `IHtmlDocument` instance, populate it by parsing the source and return the document. We can then query the document (or just iterate through the document nodes). In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
+Here the parser will create a new `IHtmlDocument` instance, which is then queried to find some matching nodes. In the example code above we also create another `IElement`, which is the `IHtmlParagraphElement`. This one is then appended to the `Body` node of the document.
 
 ### Getting certain elements
 
@@ -62,7 +65,8 @@ AngleSharp exposes all DOM lists as `IEnumerable<T>` like `IEnumerable<Node>` fo
 ```C#
 static void UsingLinq()
 {
-    var document = new HtmlParser("<ul><li>First item<li>Second item<li class='blue'>Third item!<li class='blue red'>Last item!</ul>").Parse();
+    var parser = new HtmlParser();
+    var document = parser.Parse("<ul><li>First item<li>Second item<li class='blue'>Third item!<li class='blue red'>Last item!</ul>");
 
     //Do something with LINQ
     var blueListItemsLinq = document.All.Where(m => m.LocalName == "li" && m.ClassList.Contains("blue"));
@@ -106,7 +110,8 @@ Let's see some sample code:
 ```C#
 static void SingleElements()
 {
-    var document = new HtmlParser("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>").Parse();
+    var parser = new HtmlParser();
+    var document = parser.Parse("<b><i>This is some <em> bold <u>and</u> italic </em> text!</i></b>");
     var emphasize = document.QuerySelector("em");
 
     Console.WriteLine("Difference between several ways of getting text:");
@@ -140,6 +145,8 @@ static void SimpleScriptingSample()
 {
     //We require a custom configuration
     var config = Configuration.Default.WithJavaScript();
+    //Let's create a new parser using this configuration
+    var parser = new HtmlParser(config);
 
     //This is our sample source, we will set the title and write on the document
     var source = @"<!doctype html>
@@ -151,7 +158,7 @@ static void SimpleScriptingSample()
         document.write('<span class=greeting>Hello World!</span>');
         </script>
         </body>";
-    var document = new HtmlParser(source, config).Parse();
+    var document = parser.Parse(source);
 
     //Modified HTML will be output
     Console.WriteLine(document.DocumentElement.OuterHtml);
@@ -171,6 +178,8 @@ static void ExtendedScriptingSample()
 {
     //We require a custom configuration with JavaScript and CSS
     var config = Configuration.Default.WithJavaScript().WithCss();
+    //Let's create a new parser using this configuration
+    var parser = new HtmlParser(config);
 
     //This is our sample source, we will do some DOM manipulation
     var source = @"<!doctype html>
@@ -207,7 +216,7 @@ static void ExtendedScriptingSample()
         })();
         </script>
         </body>";
-    var document = new HtmlParser(source, config).Parse();
+    var document = parser.Parse(source);
 
     //HTML will have changed completely (e.g., no more script element)
     Console.WriteLine(document.DocumentElement.OuterHtml);
@@ -229,6 +238,8 @@ public static void EventScriptingExample()
 {
     //We require a custom configuration
     var config = Configuration.Default.WithJavaScript();
+    //Let's create a new parser using this configuration
+    var parser = new HtmlParser(config);
 
     //This is our sample source, we will trigger the load event
     var source = @"<!doctype html>
@@ -249,7 +260,7 @@ public static void EventScriptingExample()
         console.log('After setting the handler!');
         </script>
         </body>";
-    var document = new HtmlParser(source, config).Parse();
+    var document = parser.Parse(source);
 
     //HTML should be output in the end
     Console.WriteLine(document.DocumentElement.OuterHtml);
@@ -266,4 +277,4 @@ public static void EventScriptingExample()
 }
 ```
 
-We also register an event listener for this custom event in C#. Here we have intelli-sense and all other comfortable tools. After initiating the event via the official API we will recognize output from both - JavaScript and C# - registered event listeners.
+We also register an event listener for this custom event in C#. Here we have intellisense and all other comfortable tools. After initiating the event via the official API we will recognize output from both - JavaScript and C# - registered event listeners.
