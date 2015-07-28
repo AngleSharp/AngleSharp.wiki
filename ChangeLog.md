@@ -1,5 +1,20 @@
 ## Change log
 
+### Version 0.8.8
+
+Released on Wednesday, July 22 2015.
+
+* Fixed a bug in the `HtmlDomBuilder`
+* Adjusted CSSOM for tolerating unknown rules
+* Parser enhancements
+
+### Version 0.8.7
+
+Released on Wednesday, July 15 2015.
+
+* CSS parser more flexible
+* Allow inline styles to be customized
+
 ### Version 0.8.6
 
 Released on Wednesday, July 8 2015.
