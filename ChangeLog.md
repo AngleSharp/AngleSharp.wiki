@@ -1,5 +1,17 @@
 ## Change log
 
+### Version 0.8.9
+
+Released on Wednesday, July 29 2015.
+
+* Improved resource fetching
+* Fixed waiting mechanism
+* Fixed form submission (avoid initial empty line)
+* HTML Parser perf. improved
+* Expose `INamedNodeMap` interface
+* Fixed problems with `@import`
+* Added the `@viewport` CSS rule
+
 ### Version 0.8.8
 
 Released on Wednesday, July 22 2015.
