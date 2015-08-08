@@ -20,6 +20,7 @@ Additionally a little bit of background information and some example can be foun
 
 * [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)
 * [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)
+* [Submitting Forms with AngleSharp](http://www.codeproject.com/Articles/1017190/Submitting-Forms-with-AngleSharp)
 
 If you want to get a feeling how AngleSharp can be extended, or used in general, then the following repositories of the *AngleSharp* organization may be interesting to you:
 
