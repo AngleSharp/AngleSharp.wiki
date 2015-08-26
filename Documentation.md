@@ -1,12 +1,12 @@
 ## Requirements
 
-AngleSharp comes currently in two flavors: as a portable library with target profile 78. This means that AngleSharp can be used in projects that
+AngleSharp comes currently in two flavors: as a portable library with target profile 259. This means that AngleSharp can be used in projects that
 
 * have a .NET-Framework 4.5 or higher requirement
 * are used as Windows store app (formerly known as Metro)
 * create apps for the Windows Phone 8 platform
 
-Additionally there is a legacy project that targets .NET-Framework 4 (or newer). This project is currently not distributed over NuGet. You have to build it from the source. Nevertheless, this project is maintained, even though the unit tests only target the PCL version.
+Additionally there is a legacy project that targets .NET-Framework 4 (or newer) and another one that targets Silverlight. All those are distributed with the same NuGet package.
 
 Most of the features of the library do not require .NET 4.5, which means you could create your own fork and modify it to work with previous versions of the .NET-Framework.
 

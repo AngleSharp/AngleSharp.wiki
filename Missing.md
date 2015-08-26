@@ -1,6 +1,6 @@
 ## Missing implementation
 
-Current status: Last release (**v0.8**).
+Current status: Last release (**v0.9**).
 
 This document is supposed to give an overview over the missing functionality of AngleSharp. Every feature listed here will eventually be part of the final AngleSharp v1.0 release. In particular the following methods / classes have not been implemented yet. 
 

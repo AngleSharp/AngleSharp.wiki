@@ -1,5 +1,17 @@
 ## Change log
 
+### Version 0.9.0
+
+Released on Wednesday, August 27 2015.
+
+* Implemented `srcset` attribute
+* Implemented `picture` element
+* Made Shadow DOM API spec. draft available
+* Custom `MimeType` datatype
+* Supports CSS round-tripping
+* Assembly is now strongly signed
+* Provide standard `IEventAggregator` implementation
+
 ### Version 0.8.9
 
 Released on Wednesday, July 29 2015.

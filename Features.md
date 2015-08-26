@@ -11,6 +11,7 @@ These types can act like generic notification listeners, that fire when somethin
 *Status*: Implemented, tests available.
 
 More information can be found at:
+
 * [HTML5 Rocks Introduction](http://updates.html5rocks.com/2012/02/Detect-DOM-changes-with-Mutation-Observers)
 * [MDN Mutation Observer](https://developer.mozilla.org/en/docs/Web/API/MutationObserver)
 * [W3C DOM 4](http://www.w3.org/TR/2014/WD-dom-20140710/#mutation-observers)
@@ -23,6 +24,7 @@ An URI parser has been included within AngleSharp. This parser is nearly finishe
 *Status*: Implemented, tests available.
 
 More information can be found at:
+
 * [W3C Location IDL](http://www.w3.org/TR/html5/browsers.html#the-location-interface)
 * [W3C URL Definition](http://www.w3.org/TR/url/)
 * [WHATWG URL Standard](http://url.spec.whatwg.org/)
@@ -37,6 +39,7 @@ A pseudo element is not like a real element, and it only implements a special ID
 *Status*: Minimal implementation provided. No tests yet.
 
 More information can be found at:
+
 * [W3C CSSOM PseudoElement](http://dev.w3.org/csswg/cssom/#pseudoelement)
 * [W3C CSS3 Selectors](http://www.w3.org/TR/css3-selectors/)
 
@@ -49,6 +52,7 @@ The `Window` implementation also includes timers and more and can be really hand
 *Status*: Minimal implementation provided. No tests yet.
 
 More information can be found at:
+
 * [W3C Window Module v1](http://www.w3.org/TR/Window/)
 * [MDN Window](https://developer.mozilla.org/en-US/docs/Web/API/Window)
 * [CSS View Model](http://www.w3.org/TR/cssom-view/)
@@ -82,6 +86,7 @@ This will be added to the `EventNames` class as a readonly static field:
 *Status*: Implemented, tests available.
 
 More information can be found at:
+
 * [WHATWG WebApp APIs](http://www.whatwg.org/specs/web-apps/current-work/multipage/webappapis.html#eventhandler)
 * [MDN event reference](https://developer.mozilla.org/en-US/docs/Web/Events)
 * [W3C DOM3 events](http://www.w3.org/TR/DOM-Level-3-Events)
@@ -96,6 +101,7 @@ As a side-effect the API will also be adapted partially. In the end this will no
 *Status*: Implemented, some tests available.
 
 More information can be found at:
+
 * [WHATWG DOM Standard](http://dom.spec.whatwg.org/)
 
 ### Browsing context
@@ -109,6 +115,7 @@ Currently the specification is evaluated and a proper interface is planned. Angl
 *Status*: Minimal implementation provided. No tests yet.
 
 More information can be found at:
+
 * [W3C browsers spec.](http://www.w3.org/TR/2013/CR-html5-20130806/browsers.html#windows)
 * [WHAT about browsing](http://www.whatwg.org/specs/web-apps/current-work/multipage/browsers.html)
 
@@ -121,6 +128,7 @@ Using just strings is useful in JavaScript, but not in a language like C# (or F#
 *Status*: Implemented, tests available.
 
 More information can be found at:
+
 * [W3C CSSOM](http://dev.w3.org/csswg/cssom/#the-getstyleutils-interface)
 
 ### WebIDL attributes
@@ -132,6 +140,8 @@ There are more such attributes, which reveal more sophisticated properties of a 
 This work package deals with finding important IDL constructs. Then a proper way of dealing with them (e.g., decoration with a custom attribute) has to be found. Finally the existing interfaces need to investigated / extended, depending on what has been decided in the second step.
 
 *Status*: Most important ones implemented, more to come upon request / requirement.
+
+More information can be found at:
 
 * [W3C WebIDL](http://www.w3.org/TR/WebIDL/)
 
@@ -146,6 +156,7 @@ Also the command API is implemented and can be connected via an available extens
 *Status*: Implemented, some tests available.
 
 More information can be found at:
+
 * [WHATWG Document Object](http://www.whatwg.org/specs/web-apps/current-work/multipage/dom.html#the-document-object)
 * [MDN Document](https://developer.mozilla.org/en-US/docs/Web/API/document)
 * [W3C DOM2 (HTMLDocument), now merged into Document](http://www.w3.org/TR/DOM-Level-2-HTML/html.html#ID-26809268)
@@ -167,3 +178,48 @@ The idea is to provide a real asynchronous method, i.e. a method that makes use 
 As an important hint here: Any `await` call should be only used with `ConfigureAwait(false)`. This is required to ensure that calling the method synchronously will not result in any deadlocks regardless of the environment.
 
 *Status*: Implemented and the parser is also internally awaiting further tasks such as script execution or stylesheet resolution.
+
+### The picture element
+
+The picture element is the solution to responsive images and their problems. Images need to be adjusted for the pixel density and viewing device. The problem is, that the existing `HtmlImageElement` could only handle a single source. Now that changed due to the (not yet implemented) `srcset` and `sizes` attributes. The first one gives various sources along with their potential media queries. The latter is useful for setting the image size depending on the pixel density or width of the viewport.
+
+However, if we want a more fine-grained solution than provided by the new `img`-attributes, then we should look at the `picture`-element. The element has been implemented in the `HtmlPictureElement` class, however, nothing has yet been included. A solution that might work just fine is to port the polyfill to the element. That solution would be a great start and could then be adjusted, if necessary.
+
+*Status*: Element available, `srcset` attribute and `source` children are taken into account. Currently no device validation possible (part of CSS improvements for v1.0). Hence quasi static.
+
+More information can be found at:
+
+* [Article about srcset and sizes](http://ericportis.com/posts/2014/srcset-sizes/)
+* [Polyfill for picture](https://github.com/scottjehl/picturefill/blob/master/src/picturefill.js)
+* [WHATWG about Embedded Content](https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content)
+* [W3C Embedded Content specification](http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#the-picture-element)
+
+### Loading resources
+
+There is more to loading resources than meets the eye. Right now AngleSharp implements very rudimentary algorithms of fetching any external data. This will change in the future.
+
+This change will align with more extensions (and probably constraints) for the `IBrowsingContext`. The browsing context is also from a security point of view crucial. Here the basic flags are set to determine what rights the underlying APIs may have. Another direct implication is to do the correct unloading of the document. This is not yet implemented.
+
+*Status*: Simple implementations available, more sophisticated ones required. The sandboxing parsing is already implemented.
+
+More information can be found at:
+
+* [Browser context names for initial rights](http://www.w3.org/TR/html5/browsers.html#unit-of-related-similar-origin-browsing-contexts)
+* [The role of the top browsing context](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#top-level-browsing-context)
+* [Unload a document](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#unload-a-document)
+* [Navigate to a webpage](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#navigate)
+* [Sandboxing](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#sandboxing)
+
+### Include Touch events
+
+There are several events in the DOM. Even though, some of these events are just plain notifications, others may transport custom data. In this group we find classics such as keyboard or mouse events. The W3C also created special touch events, which carry touch data in form of a list of touch points.
+
+The purpose of this task is to supply all required interface, implementations and extension points to allow the creation and handling of touch events. This will extend the `IDocument`, `IElement` and other existing interfaces. This will also create new interfaces such as `ITouchEvent` or `ITouchList`.
+
+There are no tricky algorithms, touch implementation or OS specific bindings to create. This is just the layer that allows creation of POD objects.
+
+*Status*: Everything available.
+
+More information can be found at:
+
+* [W3C Touch events Recommendation](http://www.w3.org/TR/touch-events/)

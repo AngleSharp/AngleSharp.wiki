@@ -46,7 +46,7 @@ In v0.7 there won't be any change (besides bugfixes and some minor feature updat
 
 As a fact the style resolution is really important for (any) rendering project. Having style information is the most important thing for drawing the visual tree. In the end the visual tree is mostly based on the style information. The general rule is: Style + Text = presentation.
 
-*Status*: Will be finished after the CSSOM is finished. This will likely happen for v0.8.
+*Status*: Will be finished after the CSSOM is finished. This will likely happen for v1.0.
 
 More information can be found at:
 * [W3C DOM2 View](http://www.w3.org/TR/DOM-Level-2-Style/css.html#CSS-CSSview-getComputedStyle)
@@ -89,19 +89,6 @@ More information can be found at:
 * [W3C XPathEvaluator IDL](http://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator)
 * [W3C XPath Specification](http://www.w3.org/TR/xpath/)
 
-### Include Touch events
-
-There are several events in the DOM. Even though, some of these events are just plain notifications, others may transport custom data. In this group we find classics such as keyboard or mouse events. The W3C also created special touch events, which carry touch data in form of a list of touch points.
-
-The purpose of this task is to supply all required interface, implementations and extension points to allow the creation and handling of touch events. This will extend the `IDocument`, `IElement` and other existing interfaces. This will also create new interfaces such as `ITouchEvent` or `ITouchList`.
-
-There are no tricky algorithms, touch implementation or OS specific bindings to create. This is just the layer that allows creation of POD objects.
-
-*Status*: Started, will be available in v0.7.
-
-More information can be found at:
-* [W3C Touch events Recommendation](http://www.w3.org/TR/touch-events/)
-
 ### MathML
 
 MathML is a markup language that should allow writing equations like LaTeX. Therefore MathML has special tags, which carry a semantic meaning, such as being an operator, an identifier, a symbol, space, raw text and much more. HTML5 allows embedding of MathML by specification.
@@ -112,7 +99,7 @@ There are several reasons to include more information on the MathML (sub) DOM. T
 
 It has to be investigated if other properties, such as special entities, need to be included as well. If so, the question is: How to change the entity retrieval mode? There are several options, but the solution has to be robust, easy to extend, and well-performing.
 
-*Status*: Basics included, shifted back to v0.8 to v1.0.
+*Status*: Basics included, shifted back to v1.0.
 
 More information can be found at:
 * [W3C MathML 3.0 TR](http://www.w3.org/TR/MathML3/)
@@ -125,7 +112,7 @@ Even though there are no plans for a "Math document", AngleSharp should consider
 
 There are lots of special elements and attributes, which need to be covered. In the end, however, this effort will be much less than implementing the HTML DOM.
 
-*Status*: Basics included, shifted back to v0.9 / v1.0.
+*Status*: Basics included, shifted back to v1.0.
 
 More information can be found at:
 * [W3C SVG 1.1 TR](http://www.w3.org/TR/SVG11/)
@@ -151,33 +138,4 @@ So if one includes AngleSharp just to parse a few lines of HTML, or a single HTM
 
 In the end the idea is to give users only what they need, not more. If they want more, they can opt-in by getting more advanced NuGet packages, which work as extensions for the core library.
 
-*Status*: Continuous investigation. Shifted back to v0.9 / v1.0.
-
-### The picture element
-
-The picture element is the solution to responsive images and their problems. Images need to be adjusted for the pixel density and viewing device. The problem is, that the existing `HtmlImageElement` could only handle a single source. Now that changed due to the (not yet implemented) `srcset` and `sizes` attributes. The first one gives various sources along with their potential media queries. The latter is useful for setting the image size depending on the pixel density or width of the viewport.
-
-However, if we want a more fine-grained solution than provided by the new `img`-attributes, then we should look at the `picture`-element. The element has been implemented in the `HtmlPictureElement` class, however, nothing has yet been included. A solution that might work just fine is to port the polyfill to the element. That solution would be a great start and could then be adjusted, if necessary.
-
-*Status*: Element available, but without implementation.
-
-More information can be found at:
-* [Article about srcset and sizes](http://ericportis.com/posts/2014/srcset-sizes/)
-* [Polyfill for picture](https://github.com/scottjehl/picturefill/blob/master/src/picturefill.js)
-* [WHATWG about Embedded Content](https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content)
-* [W3C Embedded Content specification](http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#the-picture-element)
-
-### Loading resources
-
-There is more to loading resources than meets the eye. Right now AngleSharp implements very rudimentary algorithms of fetching any external data. This will change in the future.
-
-This change will align with more extensions (and probably constraints) for the `IBrowsingContext`. The browsing context is also from a security point of view crucial. Here the basic flags are set to determine what rights the underlying APIs may have. Another direct implication is to do the correct unloading of the document. This is not yet implemented.
-
-*Status*: Simple implementations available, more sophisticated ones required. The sandboxing parsing is already implemented.
-
-More information can be found at:
-* [Browser context names for initial rights](http://www.w3.org/TR/html5/browsers.html#unit-of-related-similar-origin-browsing-contexts)
-* [The role of the top browsing context](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#top-level-browsing-context)
-* [Unload a document](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#unload-a-document)
-* [Navigate to a webpage](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#navigate)
-* [Sandboxing](http://www.w3.org/html/wg/drafts/html/CR/browsers.html#sandboxing)
+*Status*: Continuous investigation. Shifted back to v1.0.
