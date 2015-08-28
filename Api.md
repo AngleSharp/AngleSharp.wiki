@@ -1,19 +1,6 @@
 ## AngleSharp API
 
-AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can just go forward and use the `DocumentBuilder` located in the `AngleSharp` namespace. This namespace also contains some types with extension methods and a `Url` class that strictly follows the algorithms described in the WHATWG specification.
-
-The `AngleSharp.Css` namespace contains a set of types used in the CSSOM, particularly with declarations:
-
-* `Angle` to represent angular values
-* `Color` to represent color (ARGB) values
-* `Frequency` to represent frequencies
-* `Length` to represent length values
-* `Number` to represent numbers in the CSSOM
-* `Percent` to wrap percentage numbers
-* `Priority` to give priority for CSS selectors
-* `Resolution` to represent resolution values
-* `Time` to represent time (spans)
-* `TransformMatrix` to store tranformation information
+AngleSharp has been created with a useful, yet standard complient API. If you just care about parsing a single document or stylesheet, then you can always just use the various parsers, such as the `HtmlParser` or the `CssParser`. In most cases (parsing and using webpages) we recommend the `BrowsingContext` located in the `AngleSharp` namespace. This namespace also contains some types with extension methods and a `Url` class that strictly follows the algorithms described in the WHATWG specification.
 
 The `AngleSharp.Attributes` namespace also features the attributes being used to decorate the interfaces (and enumerations and delegates). Here we have:
 
@@ -30,52 +17,39 @@ The API of the interfaces / DOM objects has been changed in such a way, that it 
 
 The `IConfiguration` is the main interface for extending AngleSharp. If we do not care, we do not have to supply AngleSharp with an instance of `IConfiguration` for parsing documents or URLs. In that scenario a default configuration will be considered.
 
-This default configuration can be chosen by calling the method `SetDefault` on the `Configuration` class. We only need to pass in an instance of the custom configuration to use as the default configuration. The `Configuration` class is the default implementation of the `IConfiguration` interface.
+This default configuration can be chosen by calling the method `SetDefault` on the `Configuration` class. We only need to pass in an instance of the custom configuration to use as the default configuration. The `Configuration` class is the default implementation of the `IConfiguration` interface. The default implementation is usually a good starting point for providing custom configurations.
 
-The default implementation is usually a good starting point for providing custom configurations. Either by setting the values of an instance, or by deriving from the class and overriding methods.
+The role of an `IConfiguration` object is to provide an enumeration of services (all implementing the `IService` interface) to use, an `IEventAggregator`, if any, and to specify the culture to use. While the services extend the DOM beyond a mostly static version, the event aggregator makes receiving notifications from the DOM possible. The culture is important in parsing and interpretation of the DOM.
 
-The following example sets some values of the default `Configuration` implementation:
+The following example sets the `Culture` of the new `IConfiguration` object:
 
-	var config = new Configuration
-	{
-		AllowRequests = false,
-		IsStyling = false,
-		IsScripting = false,
-		IsEmbedded = false,
-		Language = "de"
-	};
+	var config = new Configuration(culture: new CultureInfo("de-de"));
 
-Some of these properties haven't been changed in the previous example. For instance the `AllowRequests` property is already set to `false` by default.
+If no `Culture` is specified, the culture from the currently active thread will be taken.
 
-Additionally we might create our own class that is more convinient and flexible than the default implementation. We could either extend the default implementation, or implement the interface.
+Another possible way to do this is by using the extension methods. For example if only want to adjust the culture of the default configuration we can do the following:
 
-Let's see an example of extending the default implementation:
+	var config = Configuration.Default.SetCulture("de-de");
 
-	class MyConfiguration : Configuration
-	{
-		List<ParseErrorEventArgs> _errors = new List<ParseErrorEventArgs>();
+Please note that the `Configuration` is immutable by default and all extension methods will either return the current instance (unmodified) or a new object (modified compared to the originally passed one).
 
-		// Provides Access to the occurred errors.
-		public IEnumerable<ParseErrorEventArgs> Errors
-		{
-			get { return _errors; }
-		}
+Additionally we might create our own class that is more convinient and flexible than the immutable implementation. We could either extend the default implementation, or implement the interface. Note, however, that the extension methods should actually make working with the `IConfiguration` pretty easy and straight forward.
 
-		public override IRequester GetRequester()
-		{
-			// Return e.g., our own HttpClient wrapper here
-			return new MyHttpClient();
-		}
+Implementing the interface is also possible, but requires of course more work, since every property or methods needs to be re-implemented. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup. In general there should be only few reasons to implement `IConfiguration` ourselves.
 
-		public override void ReportError(ParseErrorEventArgs e)
-		{
-			// Prints the error in the Debug console
-			base.ReportError(e);
-			// Adds the eror to the list of errors
-			_errors.Add(e);
-		}
-	}
+### Future thoughts
 
-Implementing the interface is also possible, but of course much more work, since every property needs to be included again. However, since the properties of the default implementation are not `virtual`, it might be the only chance for providing the desired setup.
+The `AngleSharp.Css.Values` namespace contains a set of types used in the CSSOM, such as:
 
-The configuration has some useful extension methods. In general it is a good idea to offer extension methods for `IConfiguration` or `Configuration` (if adding or removing services is required). This enables an easy usage.
+* `Angle` to represent angular values
+* `Color` to represent color (ARGB) values
+* `Frequency` to represent frequencies
+* `Length` to represent length values
+* `Number` to represent numbers in the CSSOM
+* `Percent` to wrap percentage numbers
+* `Priority` to give priority for CSS selectors
+* `Resolution` to represent resolution values
+* `Time` to represent time (spans)
+* `TransformMatrix` to store tranformation information
+
+The CSSOM is quite rich and is not fully available right now. The CSSOM will probably be partially cut out of the core library and integrated to another library.

@@ -1,6 +1,6 @@
 ## Missing implementation
 
-Current status: Last release (**v0.7**).
+Current status: Last release (**v0.9**).
 
 This document is supposed to give an overview over the missing functionality of AngleSharp. Every feature listed here will eventually be part of the final AngleSharp v1.0 release. In particular the following methods / classes have not been implemented yet. 
 
@@ -13,14 +13,6 @@ These are extension methods for a possible multitude of types.
 * `QueryXpath` is currently not implemented - contribution welcome
 
 Extension methods are usually only available, when they are implemented. Therefore the ones mentioned above are exceptions to this rule and should be considered avoided.
-
-### Document
-
-The `Document` class is responsible for keeping the HTML DOM tree and producing DOM related objects such as elements, iterators and more. We miss the following methods:
-
-* `DefaultView` is just a dummy field
-
-These two methods will be implemented in v0.7. They both require the (current) browsing context, which will be created / set over the provided configuration. Having a browsing context is optional, to limit AngleSharp.
 
 ### CSS (Properties)
 

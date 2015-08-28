@@ -1,14 +1,147 @@
 ## Change log
 
-### Version 0.8.0 (in preparation)
+### Version 0.9.0
 
+Released on Wednesday, August 27 2015.
+
+* Implemented `srcset` attribute
+* Implemented `picture` element
+* Made Shadow DOM API spec. draft available
+* Custom `MimeType` datatype
+* Supports CSS round-tripping
+* Assembly is now strongly signed
+* Provide standard `IEventAggregator` implementation
+
+### Version 0.8.9
+
+Released on Wednesday, July 29 2015.
+
+* Improved resource fetching
+* Fixed waiting mechanism
+* Fixed form submission (avoid initial empty line)
+* HTML Parser perf. improved
+* Expose `INamedNodeMap` interface
+* Fixed problems with `@import`
+* Added the `@viewport` CSS rule
+
+### Version 0.8.8
+
+Released on Wednesday, July 22 2015.
+
+* Fixed a bug in the `HtmlDomBuilder`
+* Adjusted CSSOM for tolerating unknown rules
+* Parser enhancements
+
+### Version 0.8.7
+
+Released on Wednesday, July 15 2015.
+
+* CSS parser more flexible
+* Allow inline styles to be customized
+
+### Version 0.8.6
+
+Released on Wednesday, July 8 2015.
+
+- Owner's are now weakly referenced
+- The CSS parser supports unknown parsing
+- Fixed several bugs in the CSS parser
+- Fixed some smaller issues
+- The `AngleSharp.Linq` namespace is now `AngleSharp.Extensions`
+- Improved decoding algorithms
+- `PrettyStyleFormatter` for readable CSS output
+- `IStyleFormatter` with default `CssStyleFormatter` implementation
+- `DocumentRequest` static helpers (for `GET` and `POST`)
+- Default `ICookieService` implementation offered
+
+### Version 0.8.5
+
+Released on Wednesday, June 17 2015.
+
+- Fixed CSS property parsing
+- Implemented new CSS value converters
+- Fixed some cookie issues
+- Made `Configuration.Default` available
+- Changed some namespace assignments (e.g., `ScriptOptions`)
+- Fixed `HtmlLinkElement` issue
+- Fixed CSS twisted comment issue
+
+### Version 0.8.4
+
+Released on Wednesday, June 3 2015.
+
+- Added ability to wait for outstanding requests
+- Fixed missing dashes in hostnames
+- Changed CSS parser / tokenizer interaction
+- Reworked CSS value model
+- Extended `IMarkupFormatter` to serialize attributes
+- Included encoding service
+- Fixed `BrowsingContext` content from string loading
+- Improved HTML parser performance
+- Allow unknown properties in the CSSOM
+
+### Version 0.8.3
+
+Released on Wednesday, April 22 2015.
+
+- `PrettyMarkupFormatter` for readable output
+- Add some missing `ConfigureAwait(false)` calls
+- Included virtual response callback for the context
+- Add `IHtmlDocument` for completeness
+- Reintegrated `XmlParser` (only non-validating)
+- Changed `Configuration` to be immutable
+- All `IConfiguration` extensions return new object
+- Fixed smaller issues
+
+### Version 0.8.2
+
+Released on Wednesday, April 15 2015.
+
+- `DocumentBuilder` declared obsolete
+- Fixed bugs in DOM methods
+- Added `ToHtml()` overloads with custom formatters
+- Changed CSS value model
+- Fixed BOM in form submits
+- Changed case of tags to mimick browsers
+- Improved url encoded form submission
+- Improved CSS shorthand properties
+- Fixed `Origin` of `Url`
+- Improved loading customization
+- Included `IEventAggregator` for events
+- Fixed several smaller bugs
+
+### Version 0.8.1
+
+Released on Tuesday, February 10 2015.
+
+- `IsInvalid` of `Url` corrected
+- Included .NET 4 version in the NuGet package
+- Included Silverlight version in the NuGet package
+- Fixed a few smaller bugs
+
+### Version 0.8.0
+
+Released on Monday, February 02 2015.
+
+- Major encoding improvements
 - DOM ranges are (weakly) connected and updated
 - Mutation callbacks are now included
 - Implemented parsing keyframe selectors
 - CSS document (rule) functions are checked
+- CSS value model finished
 - `HTMLObjectElement` can be serviced
+- All CSS4 selectors included (excluding `||`)
+- Small pseudo element integration
+- More services e.g. spellcheck available
+- Media features and CSS properties extended
+- HTML5 constraint form validation finished
+- All HTML5 input types are supported
+- Changed `DOM` namespace to `Dom` to fix naming
+- Finished `Url` implementation according to spec.
 
 ### Version 0.7.0
+
+Released on Saturday, November 08 2014.
 
 - Native (callback based) async parsing
 - Interfaces for resource loading defined
@@ -20,6 +153,8 @@
 
 ### Version 0.6.1
 
+Released on Thursday, August 21 2014.
+
 - Minor bug fixes
 - DOM Events
 - Configuration improved
@@ -29,6 +164,8 @@
 - Scripting and styling interfaces
 
 ### Version 0.6.0
+
+Released on Sunday, July 27 2014.
 
 - Refactored DOM model
 - Window implementation
@@ -44,6 +181,8 @@
 
 ### Version 0.5.1
 
+Released on Tuesday, May 27 2014.
+
 - Finished CSS properties
 - CSS parser update
 - Media rules implemented
@@ -52,6 +191,8 @@
 - Extended DocumentBuilder
 
 ### Version 0.5.0
+
+Released on Monday, April 21 2014.
 
 - Support for Legacy version of AngleSharp
 - Updated styling
@@ -65,12 +206,16 @@
 
 ### Version 0.4.0
 
+Released on Thursday, November 21 2013.
+
 - DTD parsing improved
 - Rewritten CSS parser
 - More methods and DOM completeness
 - XML validation
 
 ### Version 0.3.7
+
+Released on Wednesday, September 11 2013.
 
 - Namespaces fully included
 - Doctype improved
@@ -80,6 +225,8 @@
 - CSS functions added
 
 ### Version 0.3.6
+
+Released on Tuesday, September 03 2013.
 
 - Performance improvements
 - Fixed CSS selector
@@ -91,6 +238,8 @@
 
 ### Version 0.3.5
 
+Released on Thursday, August 29 2013.
+
 - Finished template implementation
 - MathML and SVG elements
 - More annotations
@@ -99,12 +248,16 @@
 
 ### Version 0.3.4
 
+Released on Monday, August 26 2013.
+
 - More DOM properties
 - Hyper reference normalization
 - Introduced template element
 - Polish API
 
 ### Version 0.3.3
+
+Released on Wednesday, August 21 2013.
 
 - Fixed double escaped script content
 - DOM extensions
@@ -113,12 +266,16 @@
 
 ### Version 0.3.2
 
+Released on Sunday, August 18 2013.
+
 - Fixed parser bugs
 - Improved entity retrieval
 - Extended CDATA parsing
 - Improved fragment parsing
 
 ### Version 0.3.1
+
+Released on Wednesday, August 14 2013.
 
 - Improved character parsing
 - Cleanup
@@ -127,6 +284,8 @@
 
 ### Version 0.3.0
 
+Released on Thursday, July 18 2013.
+
 - Included XmlParser
 - DTD parsing
 - Added IOC container
@@ -134,12 +293,16 @@
 
 ### Version 0.2.9
 
+Released on Wednesday, July 10 2013.
+
 - Fixed GetElementsByName
 - Improved GetElementsByTagName
 - Converted to PCL project
 - Updated Children property
 
 ### Version 0.2.8
+
+Released on Wednesday, July 03 2013.
 
 - Binding capabilities
 - CSS parser update
@@ -149,11 +312,15 @@
 
 ### Version 0.2.7
 
+Released on Wednesday, June 26 2013.
+
 - Updated CSS serialization
 - Intermediate objects
 - More DOM attributes
 
 ### Version 0.2.6
+
+Released on Wednesday, June 19 2013.
 
 - Improved API
 - QuerySelector implementation
@@ -161,30 +328,42 @@
 
 ### Version 0.2.5
 
+Released on Tuesday, June 18 2013.
+
 - HTML element re-ordering
 - Extended documentation
 - HtmlColor structure
 
 ### Version 0.2.4
 
+Released on Sunday, June 16 2013.
+
 - Faster CSS parser
 - Initial CSS parser release
 
 ### Version 0.2.3
+
+Released on Wednesday, June 12 2013.
 
 - StyleSheet integration
 - Ignore unknown CSS rules
 
 ### Version 0.2.2
 
+Released on Sunday, June 09 2013.
+
 - Updated documentation
 - Fixed parsing bug
 
 ### Version 0.2.1
 
+Released on Sunday, June 09 2013.
+
 - XML documentation
 - Merged DocumentBuilder and NodeBuilder
 
 ### Version 0.2.0
+
+Released on Wednesday, June 05 2013.
 
 - Initial release

@@ -20,6 +20,13 @@ Additionally a little bit of background information and some example can be foun
 
 * [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)
 * [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)
+* [Submitting Forms with AngleSharp](http://www.codeproject.com/Articles/1017190/Submitting-Forms-with-AngleSharp)
+
+If you want to get a feeling how AngleSharp can be extended, or used in general, then the following repositories of the *AngleSharp* organization may be interesting to you:
+
+* [AngleSharp Organization](https://github.com/AngleSharp)
+* [More Demos and Examples](https://github.com/AngleSharp/AngleSharp.Samples)
+* [Code of AngleSharp.Scripting](https://github.com/AngleSharp/AngleSharp.Scripting)
 
 A (surely not complete) list of apps written with the help of AngleSharp (feel free to contact us for being named here)
 
@@ -40,5 +47,7 @@ If you still need some arguments for using AngleSharp (over similar libraries) t
 * AngleSharp gives you a decoupled API that is easy to use
 * AngleSharp is free of dependencies to other libraries
 * AngleSharp can be used in cross-platform solutions
+* AngleSharp can validate and submit forms
+* AngleSharp is very easy to extend and customize
 
 There are tons of other arguments. With the provided configuration abilities, and the given extensibility, AngleSharp can be used in various scenarios.
