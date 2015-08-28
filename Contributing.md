@@ -30,12 +30,55 @@ AngleSharp itself does not have dependencies, however, the tests are dependent o
 
 1. If no issue already exists for the work you'll be doing, create one to document the problem(s) being solved and self-assign.
 2. Otherwise please let us know that you are working on the problem. Regular status updates (e.g. "still in progress", "no time anymore", "practically done", "pull request issued") are highly welcome.
-2. Create a new branch—please don't work in your `master` branch directly. We recommend naming the branch to match the issue being addressed (`issue-777`).
+2. Create a new branch—please don't work in the `master` branch directly. It is reserved for releases. We recommend naming the branch to match the issue being addressed (`feature-#777` or `issue-777`).
 3. Add failing tests for the change you want to make. Tests are crucial and should be taken from W3C (or other specification).
 4. Fix stuff. Always go from edge case to edge case.
 5. All tests should pass now. Also your new implementation should not break existing tests.
 6. Update the documentation to reflect any changes. (or document such changes in the original issue)
-7. Push to your fork or push your issue-specific branch to the main repository, then submit a pull request against `master`.
+7. Push to your fork or push your issue-specific branch to the main repository, then submit a pull request against `devel`.
+
+Just to illustrate the git workflow for AngleSharp a little bit more we've added the following graphs.
+
+Initially AngleSharp starts at the `master` branch. This branch should contain the latest stable (or released) version.
+
+![AngleSharp Initial Master](initial-master.png)
+
+Here we now created a new branch called `devel`. This is the development branch.
+
+![AngleSharp Initial Devel](initial-devel.png)
+
+Now active work is supposed to be done. Therefore a new branch should be created. Let's create one:
+
+    git checkout -b feature-#777
+
+There may be many of these feature branches. Most of them are also pushed to the server for discussion or synchronization.
+
+    git push -u origin feature-#777
+
+At this point the graph could look as follows. The diagram shows two feature branches in different stages.
+
+![AngleSharp Feature Branches](feature-branches.png)
+
+Now feature branches may be closed when they are done. Here we simply merge with the feature branch(es). For instance the following command takes the `feature-#777` branch from the server and merges it with the `devel` branch.
+
+    git checkout devel
+    git pull
+    git pull origin feature-#777
+    git push
+
+This aggregates to the graph below.
+
+![AngleSharp Merge Branches](feature-merges.png)
+
+Finally we may have all the features that are needed to release a new version of AngleSharp. Here we tag the release. For instance for the 1.0 release we use `v1.0`.
+
+    git checkout master
+    git merge devel
+    git tag v1.0
+
+Hence finally we have the full graph.
+
+![AngleSharp Release Git Graph](release.png)
 
 ### Versioning
 
