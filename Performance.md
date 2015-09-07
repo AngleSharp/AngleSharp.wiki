@@ -27,33 +27,35 @@ While the first points are all quite obvious and clear (that is why AngleSharp h
 
 To proof this point a small test program has been written. The following code snippet represents the kernel of this program.
 
-    static async Task<Int64> Test(Func<String, Int64> test, String source)
-    {
-        var min = Int64.MaxValue;
+```c#
+static async Task<Int64> Test(Func<String, Int64> test, String source)
+{
+    var min = Int64.MaxValue;
 
-        for (int i = 0; i < 20; i++)
-            min = Math.Min(min, await Task.Run(() => test(source)));
+    for (int i = 0; i < 20; i++)
+        min = Math.Min(min, await Task.Run(() => test(source)));
 
-        return min;
-    }
+    return min;
+}
 
-    static Int64 TestAngle(String source)
-    {
-        var sw = Stopwatch.StartNew();
-        var parser = new HtmlParser(source);
-        parser.Parse();
-        sw.Stop();
-        return sw.ElapsedMilliseconds;
-    }
+static Int64 TestAngle(String source)
+{
+    var sw = Stopwatch.StartNew();
+    var parser = new HtmlParser(source);
+    parser.Parse();
+    sw.Stop();
+    return sw.ElapsedMilliseconds;
+}
 
-    static Int64 TestAgility(String source)
-    {
-        var sw = Stopwatch.StartNew();
-        var document = new HtmlDocument();
-        document.LoadHtml(source);
-        sw.Stop();
-        return sw.ElapsedMilliseconds;
-    }
+static Int64 TestAgility(String source)
+{
+    var sw = Stopwatch.StartNew();
+    var document = new HtmlDocument();
+    document.LoadHtml(source);
+    sw.Stop();
+    return sw.ElapsedMilliseconds;
+}
+```
 
 This program then calls the `Test` method with the source code of several webpages. All of them are quite important / used very often and some of them are quite big. The biggest is definitely the official W3C syntax specification. 
 
@@ -83,68 +85,70 @@ This is also the reason for excluding Majestic from the performance comparison. 
 
 Currently the performance of AngleSharp is quite satisfying. On an Intel Core i5 4570 with 3.2 GHz system with 16 GB of RAM we could gather the following statistics (from the official benchmark program).
 
-                               RUNNING TESTS (v0.8.6)
-    ============================================================================
-                           AngleSharp           CsQuery        HTMLAgilityPack
-    ----------------------------------------------------------------------------
-    amazon                     1ms                7ms                0ms
-    blogspot                   2ms                1ms                5ms
-    smashing                   1ms                1ms                1ms
-    youtube                   12ms               13ms               10ms
-    weibo                      0ms                0ms                0ms
-    yahoo                      9ms               35ms               21ms
-    google                     2ms                2ms                8ms
-    linkedin                   3ms                2ms                2ms
-    pinterest                  2ms                1ms                5ms
-    news.google               32ms               33ms               38ms
-    baidu                      1ms                1ms                6ms
-    codeproject                4ms                3ms                3ms
-    ebay                       8ms                8ms                7ms
-    msn                       17ms               16ms               14ms
-    nbc                        4ms                4ms                7ms
-    qq                        19ms              1068ms              48ms
-    florian-rappl              1ms                0ms                0ms
-    stackoverflow             15ms               14ms               12ms
-    html5rocks                 1ms                0ms                0ms
-    live                       0ms                0ms                0ms
-    taobao                    13ms               14ms                7ms
-    huffingtonpost            11ms                8ms                9ms
-    wordpress                  1ms                0ms                0ms
-    myspace                   21ms               27ms               15ms
-    flickr                     3ms                5ms               14ms
-    godaddy                    6ms                4ms                6ms
-    reddit                     7ms                8ms                6ms
-    nytimes                   15ms               10ms               11ms
-    peacekeeper.futu...        1ms                0ms                1ms
-    pcmag                      9ms               10ms               14ms
-    sitepoint                  2ms                2ms                2ms
-    html5test                  0ms                0ms                1ms
-    spiegel                   18ms               12ms               11ms
-    tmall                      2ms                2ms                2ms
-    sohu                      18ms               44ms               36ms
-    vk                         1ms                0ms                1ms
-    wordpress                  1ms                0ms                0ms
-    bing                       1ms                1ms                4ms
-    tumblr                     2ms                2ms                3ms
-    ask                        0ms                0ms                1ms
-    mail.ru                    7ms                9ms               15ms
-    imdb                       6ms                5ms                5ms
-    kickass.to                 0ms                0ms                0ms
-    360.cn                     4ms                3ms                8ms
-    163                       39ms               45ms               53ms
-    neobux                     1ms                1ms                1ms
-    aliexpress                10ms                8ms                7ms
-    netflix                    3ms                2ms                7ms
-    w3                        951ms              566ms             1047ms
-    en.wikipedia              49ms               25ms               36ms
-    ----------------------------------------------------------------------------
-    Total                    1358ms             2047ms             1535ms
-    ----------------------------------------------------------------------------
-    Fastest                    12                 26                 12
-    ----------------------------------------------------------------------------
-    Slowest                    16                 11                 23
-    ----------------------------------------------------------------------------
+```text
+                            RUNNING TESTS (v0.9.1)
+============================================================================
+                       AngleSharp           CsQuery        HTMLAgilityPack
+----------------------------------------------------------------------------
+amazon                     1ms                7ms                0ms
+blogspot                   1ms                2ms                5ms
+smashing                   1ms                1ms                1ms
+youtube                   11ms               15ms               13ms
+weibo                      0ms                0ms                0ms
+yahoo                      8ms               35ms               22ms
+google                     2ms                2ms                8ms
+linkedin                   3ms                2ms                3ms
+pinterest                  1ms                1ms                5ms
+news.google               28ms               34ms               41ms
+baidu                      1ms                1ms                6ms
+codeproject                4ms                4ms                4ms
+ebay                       8ms                8ms                8ms
+msn                       18ms               18ms               13ms
+nbc                        5ms                4ms                8ms
+qq                        17ms              1060ms              52ms
+florian-rappl              0ms                1ms                0ms
+stackoverflow             16ms               15ms               12ms
+html5rocks                 0ms                0ms                0ms
+live                       0ms                0ms                0ms
+taobao                    14ms               15ms                7ms
+huffingtonpost            11ms                9ms               10ms
+wordpress                  1ms                0ms                0ms
+myspace                   20ms               29ms               21ms
+flickr                     3ms                5ms               13ms
+godaddy                    6ms                5ms                7ms
+reddit                     6ms                9ms                6ms
+nytimes                   14ms               13ms               13ms
+peacekeeper.futu...        0ms                0ms                1ms
+pcmag                      9ms               11ms               16ms
+sitepoint                  1ms                2ms                3ms
+html5test                  0ms                1ms                2ms
+spiegel                   15ms               12ms               13ms
+tmall                      2ms                3ms                2ms
+sohu                      20ms               46ms               39ms
+vk                         2ms                0ms                1ms
+wordpress                  2ms                0ms                0ms
+bing                       1ms                1ms                4ms
+tumblr                     2ms                3ms                3ms
+ask                        0ms                0ms                1ms
+mail.ru                    6ms               11ms               15ms
+imdb                       6ms                4ms                6ms
+kickass.to                 0ms                0ms                0ms
+360.cn                     4ms                4ms                8ms
+163                       32ms               45ms               56ms
+neobux                     1ms                0ms                0ms
+aliexpress                10ms                9ms                9ms
+netflix                    4ms                3ms                7ms
+w3                        912ms              579ms             1064ms
+en.wikipedia              37ms               26ms               33ms
+----------------------------------------------------------------------------
+Total                    1292ms             2080ms             1583ms
+----------------------------------------------------------------------------
+Fastest                    20                 19                 11
+----------------------------------------------------------------------------
+Slowest                    13                 12                 25
+----------------------------------------------------------------------------
+```
 
 This run has been made with the default setting of 5 repeats and 1 run. Fluctuations might be high and a representative examination has to consider lots of repeats and runs.
 
-At the moment the performance of AngleSharp seems to be better than HAP and about equal to CsQuery.
+At the moment the performance of AngleSharp seems to be better than HAP and about equal to CsQuery. There are edge cases (as soon above), which are under investigation. They will certainly be improved before relasing v1.0.0.
