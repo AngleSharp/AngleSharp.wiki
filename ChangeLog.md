@@ -1,5 +1,16 @@
 ## Change log
 
+### Version 0.9.1
+
+Released on Wednesday, September 9 2015.
+
+* Content of `iframe` can be set
+* Default `IEventLoop` provided
+* Improved the `HttpRequester`
+* Fixed obtaining ext. stylesheets without CSS
+* Added option to filter requests
+* Parse CSS unicode escapes
+
 ### Version 0.9.0
 
 Released on Wednesday, August 27 2015.
