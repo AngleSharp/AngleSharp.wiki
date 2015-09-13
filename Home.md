@@ -51,3 +51,15 @@ If you still need some arguments for using AngleSharp (over similar libraries) t
 * AngleSharp is very easy to extend and customize
 
 There are tons of other arguments. With the provided configuration abilities, and the given extensibility, AngleSharp can be used in various scenarios.
+
+Thanks to all who contributed to AngleSharp via issues, pull requests, suggestions, and questions. AngleSharp contains code written by (in descending order of first pull request / commit):
+
+* [FlorianRappl](https://github.com/FlorianRappl)
+* [AndreasAugustin](https://github.com/AndreasAugustin)
+* [jerriep](https://github.com/jerriep)
+* [Livven](https://github.com/Livven)
+* [rducom](https://github.com/rducom)
+* [thorn0](https://github.com/thorn0)
+* [miroslav22](https://github.com/miroslav22)
+* [joelverhagen](https://github.com/joelverhagen)
+* [mganss](https://github.com/mganss)
