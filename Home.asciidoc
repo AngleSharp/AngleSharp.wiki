@@ -1,0 +1,65 @@
+> 1. * `_**## Overview**_`
+
+> 1. * `_**The following link gets you started with some **documentation**.**_`
+
+> 1. * `_*** [Documentation](https://github.com/FlorianRappl/AngleSharp/wiki/Documentation)**_`
+> 1. * `_*** [API](https://github.com/FlorianRappl/AngleSharp/wiki/Api)**_`
+> 1. * `_*** [Interfaces](https://github.com/FlorianRappl/AngleSharp/wiki/Interfaces)**_`
+
+> 1. * `_**Most things can be learned by having a look at the list of **examples**.**_`
+
+> 1. * `_*** [Examples](https://github.com/FlorianRappl/AngleSharp/wiki/Examples)**_`
+> 1. * `_*** [Performance](https://github.com/FlorianRappl/AngleSharp/wiki/Performance)**_`
+
+> 1. * `_**Want to start developing AngleSharp? Great, here is a list of useful pages:**_`
+
+> 1. * `_*** [Missing](https://github.com/FlorianRappl/AngleSharp/wiki/Missing)**_`
+> 1. * `_*** [Todo](https://github.com/FlorianRappl/AngleSharp/wiki/TODO)**_`
+
+> 1. * `_**Additionally a little bit of background information and some example can be found on **CodeProject**.**_`
+
+> 1. * `_*** [Introduction article](http://www.codeproject.com/Articles/609053/AngleSharp)**_`
+> 1. * `_*** [Connecting JavaScript](http://www.codeproject.com/Articles/839588/AngleSharp-and-JavaScript)**_`
+> 1. * `_*** [Submitting Forms with AngleSharp](http://www.codeproject.com/Articles/1017190/Submitting-Forms-with-AngleSharp)**_`
+
+> 1. * `_**If you want to get a feeling how AngleSharp can be extended, or used in general, then the following repositories of the *AngleSharp* organization may be interesting to you:**_`
+
+> 1. * `_*** [AngleSharp Organization](https://github.com/AngleSharp)**_`
+> 1. * `_*** [More Demos and Examples](https://github.com/AngleSharp/AngleSharp.Samples)**_`
+> 1. * `_*** [Code of AngleSharp.Scripting](https://github.com/AngleSharp/AngleSharp.Scripting)**_`
+
+> 1. * `_**A (surely not complete) list of apps written with the help of AngleSharp (feel free to contact us for being named here)**_`
+
+> 1. * `_*** [One Love](http://apps.microsoft.com/windows/en-us/app/one-love/d2018361-ab62-4c5c-b5e9-a2a30e9691ab/m/ROW)**_`
+> 1. * `_*** [Slitastic](http://www.codeproject.com/Articles/635928/Slitastic)**_`
+> 1. * `_*** [Sumerics](http://www.appup.com/app-details/sumerics)**_`
+> 1. * `_*** [Hacky News](http://www.windowsphone.com/en-us/store/app/hacky-news/5e5a14a9-d08b-45ee-a5c2-b44713868af7)**_`
+
+> 1. * `_**If you still need some arguments for using AngleSharp (over similar libraries) then here we go:**_`
+
+> 1. * `_*** AngleSharp is totally standard-driven**_`
+> 1. * `_*** AngleSharp can also parse related content like CSS, SVG or MathML**_`
+> 1. * `_*** AngleSharp stands all HTML5-lib tests (i.e. it is a valid HTML5 parser)**_`
+> 1. * `_*** AngleSharp handles malformed HTML exactly as every modern browser**_`
+> 1. * `_*** AngleSharp contains brand new elements like support for the &lt;template&gt; tag**_`
+> 1. * `_*** AngleSharp performs at least as good as other libraries, mostly better**_`
+> 1. * `_*** AngleSharp provides very useful extension methods for DOM manipulation**_`
+> 1. * `_*** AngleSharp gives you a decoupled API that is easy to use**_`
+> 1. * `_*** AngleSharp is free of dependencies to other libraries**_`
+> 1. * `_*** AngleSharp can be used in cross-platform solutions**_`
+> 1. * `_*** AngleSharp can validate and submit forms**_`
+> 1. * `_*** AngleSharp is very easy to extend and customize**_`
+
+> 1. * `_**There are tons of other arguments. With the provided configuration abilities, and the given extensibility, AngleSharp can be used in various scenarios.**_`
+
+> 1. * `_**Thanks to all who contributed to AngleSharp via issues, pull requests, suggestions, and questions. AngleSharp contains code written by (in descending order of first pull request / commit):**_`
+
+> 1. * `_*** [FlorianRappl](https://github.com/FlorianRappl)**_`
+> 1. * `_*** [AndreasAugustin](https://github.com/AndreasAugustin)**_`
+> 1. * `_*** [jerriep](https://github.com/jerriep)**_`
+> 1. * `_*** [Livven](https://github.com/Livven)**_`
+> 1. * `_*** [rducom](https://github.com/rducom)**_`
+> 1. * `_*** [thorn0](https://github.com/thorn0)**_`
+> 1. * `_*** [miroslav22](https://github.com/miroslav22)**_`
+> 1. * `_*** [joelverhagen](https://github.com/joelverhagen)**_`
+> 1. * `_*** [mganss](https://github.com/mganss)## [SourceContentsIndexFrames      base-4.7.0.1: Basic librariesCop![C  ocorico !  «  Impossible de fermer l'œil…  Cocorico !  …depuis que j'ai avalé ce maudit coq !  Cocorico !  Toc Toc  Tiens, qu'est-ce qu'il y a encore ?  - Ah ! C'est toi, voisin.  - Dis donc, ça t'embêterait de faire taire ton coq ? Je ne peux pas dormir.  - Je n'y arrive pas !  - Tu devrais manger une poule.  Ça occupera ton coq, il fera moins de bruit.  - Bonne idée. Je vais faire ça dès demain matin. »  Cot  Poink !  « Ah ! Tu tombes bien. Je commençais à m'ennuyer dans ce ventre !  Le seul moyen de nous sortir de là…  Cot ?  C'est de faire le plus de bruit possible ! »  Cot, cot, cot  Cocorico ! Cocorico !  Cot, cot, cot  Cocorico  « Quel bazar ! Tu réveilles tout le monde. Va voir un docteur ! »  Cocorico  Cot cot  Toc Toc  « Bonjour, Docteur, j'ai un problème.  - Ça s'entend.  Ouh là là ! C'est très grave.  Bientôt la poule va faire des œufs…  Cot  …de ces œufs vont sortir des poussins qui vont devenir des poules, des coqs !  Si vous voulez mon avis, vous devriez manger un renard.  - Un renard ? Pour quoi faire ?  - Pour qu'il mange toute cette volaille, pardi !  Cocorico !  - Merci ! »  « Eh, toi !  Viens un peu là, que je te mange !  - Ça va pas ? Tu es maboul ?  - Maboul ? Retire ça !  - Abruti ! »  Cocorico  Cocorico  Cot  « Ouh là là !  Le médicament n'a pas marché ?  Il va y avoir du boulot pour refermer ce bazar ! »       Source : Bruno Heitz, Cocorico !, Circonflexe  Ecouter l'histoire  ](https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ4_phWQW4tOO4dNcRwLg1aNPDvm7U1N2mTiabUgCbdAs3r-c41dQ7cOvU)**_`
