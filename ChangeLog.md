@@ -1,5 +1,15 @@
 ## Change log
 
+### Version 0.9.2
+
+Released on Thursday, September 24 2015.
+
+* Some bugfixes (#150)
+* XML parser enhancement (#144)
+* JSON form submission (#126)
+* Changed license to MIT
+* Provide flex hex parsing (`Color`)
+
 ### Version 0.9.1
 
 Released on Wednesday, September 9 2015.
