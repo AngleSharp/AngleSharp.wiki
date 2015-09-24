@@ -63,3 +63,4 @@ Thanks to all who contributed to AngleSharp via issues, pull requests, suggestio
 * [miroslav22](https://github.com/miroslav22)
 * [joelverhagen](https://github.com/joelverhagen)
 * [mganss](https://github.com/mganss)
+* [Suchiman](https://github.com/Suchiman)
