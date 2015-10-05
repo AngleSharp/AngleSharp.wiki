@@ -1,5 +1,14 @@
 ## Change log
 
+### Version 0.9.3
+
+Released on Thursday, October 8 2015.
+
+* Important bugfixes (#160, #161, #162, #165)
+* XML parser enhancements
+* Ability to provide custom entities
+* Fixed `CompareDocumentPosition` (#168)
+
 ### Version 0.9.2
 
 Released on Thursday, September 24 2015.
