@@ -4,7 +4,7 @@
 
 Released on Thursday, October 8 2015.
 
-* Important bugfixes (#160, #161, #162, #165)
+* Important bugfixes (#160, #161, #162, #165, #170)
 * XML parser enhancements
 * Ability to provide custom entities
 * Fixed `CompareDocumentPosition` (#168)
