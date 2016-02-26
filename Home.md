@@ -2,19 +2,19 @@
 
 The following link gets you started with some **documentation**.
 
-* [Documentation](https://github.com/FlorianRappl/AngleSharp/wiki/Documentation)
-* [API](https://github.com/FlorianRappl/AngleSharp/wiki/Api)
-* [Interfaces](https://github.com/FlorianRappl/AngleSharp/wiki/Interfaces)
+* [Documentation](https://github.com/AngleSharp/AngleSharp/wiki/Documentation)
+* [API](https://github.com/AngleSharp/AngleSharp/wiki/Api)
+* [Interfaces](https://github.com/AngleSharp/AngleSharp/wiki/Interfaces)
 
 Most things can be learned by having a look at the list of **examples**.
 
-* [Examples](https://github.com/FlorianRappl/AngleSharp/wiki/Examples)
-* [Performance](https://github.com/FlorianRappl/AngleSharp/wiki/Performance)
+* [Examples](https://github.com/AngleSharp/AngleSharp/wiki/Examples)
+* [Performance](https://github.com/AngleSharp/AngleSharp/wiki/Performance)
 
 Want to start developing AngleSharp? Great, here is a list of useful pages:
 
-* [Missing](https://github.com/FlorianRappl/AngleSharp/wiki/Missing)
-* [Todo](https://github.com/FlorianRappl/AngleSharp/wiki/TODO)
+* [Missing](https://github.com/AngleSharp/AngleSharp/wiki/Missing)
+* [Todo](https://github.com/AngleSharp/AngleSharp/wiki/TODO)
 
 Additionally a little bit of background information and some example can be found on **CodeProject**.
 
