@@ -70,3 +70,4 @@ Thanks to all who contributed to AngleSharp via issues, pull requests, suggestio
 * [Adrian Phinney](https://github.com/TheCloudlessSky)
 * [Andreas Håkansson](https://github.com/thecodejunkie)
 * [Jeremy Meng](https://github.com/jeremymeng)
+* [Yehudah Asher](https://github.com/YehudahA)
