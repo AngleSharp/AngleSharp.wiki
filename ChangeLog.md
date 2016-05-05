@@ -1,5 +1,50 @@
 ## Change log
 
+### Version 0.9.6
+
+Released on Thursday, May 5 2016.
+
+* Fixed some bugs (#304, #295, #286)
+* Provide XHTML markup formatter (#128, #313)
+* Dropped the `IEventAggregator` (#156)
+* Allow custom selector factories (#182, #233)
+* Open `TagNames` (#252)
+* Internal cosmetics and improvements (#279, #300)
+* Execute dynamically added scripts (#287)
+* Property declarations of CSS rules can be modified (#297)
+* Allow saving HTML DOM to a stream using `ToHtml` (#249)
+* React to attributes containing event handlers (#190)
+
+### Version 0.9.5
+
+Released on Wednesday, March 16 2016.
+
+* Fixed some bugs (#282, #273, #266, #260, #256, #250, #243, #234, #230, #229, #223, #208)
+* Added missing `bottom` CSS property (#253)
+* Invalid indices throw now exceptions (#232)
+* Provide new `dotnet` target (#271)
+* Changed behavior of `OpenAsync` to wait for resources (#158)
+* Added a set of extension methods for index-related selectors (#183)
+* Redesigned the request pipeline (#189)
+* Added extension method for submitting forms (#218)
+* `Style` is now available at `IElement` level (#193)
+* Enhanced to distinguish between the stylesheet types (#191)
+* Included extension methods to improve CSSOM modifications (#205)
+
+### Version 0.9.4
+
+Released on Wednesday, December 30 2015.
+
+* Added the link relation factory (#174)
+* Fixed a bug related to `document.write` (#173)
+* Delay document loading for resources (#178)
+* Improved HTTP requester performance (#194)
+* Added HTML imports (#179)
+* Include CSS color enhancements (#176)
+* Enhanced encoding with multibyte characters (#210, #212)
+* Use common `CssNode` as root (#145)
+* Added `Attr` extension method (#199)
+
 ### Version 0.9.3
 
 Released on Thursday, October 8 2015.
