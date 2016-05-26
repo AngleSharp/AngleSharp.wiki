@@ -71,3 +71,4 @@ Thanks to all who contributed to AngleSharp via issues, pull requests, suggestio
 * [Andreas Håkansson](https://github.com/thecodejunkie)
 * [Jeremy Meng](https://github.com/jeremymeng)
 * [Yehudah Asher](https://github.com/YehudahA)
+* [Dennis Daume](https://github.com/flagbug)
