@@ -1,5 +1,18 @@
 ## Change log
 
+### Version 0.9.7
+
+Released on Sunday, July 17 2016.
+
+* Fixed some bugs (#343, #325, #341, #347, #355, #358)
+* Improved cookie handling (#280, #274, #365)
+* Added a document factory (#331)
+* `EventNames`, `AttributeNames` and others are available (#330)
+* Allow setting the active document (#281)
+* Improved Xamarin.iOS build (#85)
+* Changed service API slightly (#157)
+* Enhanced CoreCLR support (#270, #362)
+
 ### Version 0.9.6
 
 Released on Thursday, May 5 2016.
