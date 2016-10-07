@@ -1,5 +1,45 @@
 ## Change log
 
+### Version 0.9.9
+
+Released on Friday, October 7 2016.
+
+* Attribute API refinements (#422)
+* Cookies are now sent for all requests (#420)
+* Fixed DOM attribute name culture bug (#419)
+* Added CSS `word-wrap` (`overflow-wrap`) and `word-breakword` properties (#417)
+* Added CSS `text-align-last`, `text-anchor`, and `text-justify` properties (#413)
+* Added CSS `stroke-*` properties (#407, #409, #411)
+* Handle compression in HTTP responses (#416)
+* Included `StatusCode` property in `IDocument` (#408)
+* Improved default event loop (#404)
+* Fixed invalid entity errors in XML (#401)
+* Added HTML `mark` element (#399)
+
+### Hotfix 0.9.8.1
+
+Released on Saturday, September 10 2016.
+
+* Added parsing callback (e.g., to retrieve line number) (#374)
+* Exposed the original `Source` in documents (#396)
+* Fixed a crash during redirects for requesters (#394)
+
+### Version 0.9.8
+
+Released on Saturday, September 3 2016.
+
+* Improved the `HttpRequester` (#387)
+* Extended the `CookieContainer` (#385)
+* Bug fixes for `ToCss()` (#382)
+* Added custom mime-type handling (#381)
+* Transport cookie on page redirect (#368)
+* Submit from Button (#354)
+* Implemented document unloading (#339)
+* Possibility to use strict mode (#336)
+* Included subresource integrity (#308)
+* `IHtmlCollection` helpers and API improvement (#293)
+* General performance improvements (#390)
+
 ### Version 0.9.7
 
 Released on Sunday, July 17 2016.
