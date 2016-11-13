@@ -20,17 +20,6 @@ The most important CSS properties are currently included, however, accessing the
 
 Some examples of missing properties:
 
-* `Stroke`
-* `StrokeDasharray`
-* `StrokeDashoffset`
-* `StrokeLinecap`
-* `StrokeLinejoin`
-* `StrokeMiterlimit`
-* `StrokeOpacity`
-* `StrokeWidth`
-* `TextAlignLast`
-* `TextAnchor`
-* `TextJustify`
 * `WordBreak`
 * `WordWrap`
 * `WritingMode`
